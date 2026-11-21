@@ -10,15 +10,13 @@ interface BadgeProps {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'border-[var(--line-soft)] text-[var(--ink-dim)]',
-  success: 'border-[var(--line)] text-[var(--ink)]',
-  warning: 'border-[var(--line)] text-[var(--ink)]',
-  error: 'border-[var(--line)] text-[var(--ink-bright)]',
-  info: 'border-[var(--line)] text-[var(--ink-dim)]',
+  default: 'badge--default',
+  success: 'badge--success',
+  warning: 'badge--warning',
+  error: 'badge--error',
+  info: 'badge--info',
 };
 
 export function Badge({ children, variant = 'default', className }: BadgeProps) {
-  return (
-    <span className={cn('tag', variantStyles[variant], className)}>{children}</span>
-  );
+  return <span className={cn('badge', variantStyles[variant], className)}>{children}</span>;
 }

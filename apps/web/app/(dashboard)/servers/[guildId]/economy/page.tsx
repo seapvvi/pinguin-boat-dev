@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   Banknote, ShoppingCart, Plus, X, Coins, Trophy, Landmark
 } from 'lucide-react';
@@ -208,9 +207,9 @@ export default function EconomyPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
@@ -218,7 +217,7 @@ export default function EconomyPage() {
     // Fail-safe: ne jamais rendre un écran vide après le chargement initial.
     // On affiche simplement le contenu skeleton/transition côté PageLayout via un retour loader.
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <SectionCard title="Économie">
           <div className="space-y-3">
             <div className="h-6 bg-[var(--bg-surface-alt)] rounded-[var(--radius)] w-2/3" />
@@ -226,7 +225,7 @@ export default function EconomyPage() {
             <div className="h-6 bg-[var(--bg-surface-alt)] rounded-[var(--radius)] w-5/6" />
           </div>
         </SectionCard>
-      </motion.div>
+      </div>
     );
   }
 
@@ -234,7 +233,7 @@ export default function EconomyPage() {
   const isReadOnly = !local.enabled;
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Économie"
         description="Gérez l'économie de votre serveur."
@@ -518,6 +517,6 @@ export default function EconomyPage() {
           />
         </PermissionGate>
       </PageLayout>
-    </motion.div>
+    </div>
   );
 }

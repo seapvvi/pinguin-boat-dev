@@ -77,14 +77,6 @@ export default function AuthCallbackPage() {
         position: "relative",
       }}
     >
-      <span
-        className="watermark"
-        style={{ left: "58%", top: "44%", transform: "translate(-50%, -50%)" }}
-        aria-hidden="true"
-      >
-        戻
-      </span>
-
       <div
         className="shell"
         style={{ maxWidth: "32rem", position: "relative", zIndex: 1 }}

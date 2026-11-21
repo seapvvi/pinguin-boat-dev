@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
-import { m as motion } from 'motion/react';
 import { Swords, Users, Sliders, AlertTriangle, DatabaseBackup } from 'lucide-react';
 import { Toggle, Input, Select, Button } from '@pinguin/ui';
 import { ErrorMessage } from '@pinguin/ui';
@@ -70,16 +69,16 @@ export default function ProtectionPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   if (!local) return null;
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PermissionGate permission="manageGuild">
         <PageLayout
           title="Protection / Anti-raid"
@@ -254,6 +253,6 @@ export default function ProtectionPage() {
           </SectionCard>
         </PageLayout>
       </PermissionGate>
-    </motion.div>
+    </div>
   );
 }

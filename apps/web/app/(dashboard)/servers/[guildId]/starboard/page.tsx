@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   Star, Settings, ChevronLeft, ChevronRight, BarChart3, MessageSquare
 } from 'lucide-react';
@@ -125,14 +124,14 @@ export default function StarboardPage() {
 
   if (error && !settings) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Starboard"
         description="Mettez en avant les meilleurs messages de votre serveur."
@@ -260,6 +259,6 @@ export default function StarboardPage() {
           </div>
         )}
       </PageLayout>
-    </motion.div>
+    </div>
   );
 }

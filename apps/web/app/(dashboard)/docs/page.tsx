@@ -6,6 +6,7 @@ import {
   Gift, Vote, Lightbulb, DoorOpen, UserPlus, FileText, Settings,
   Music, Crown, Terminal, Hash, Gamepad2, Star, ClipboardList,
 } from 'lucide-react';
+import { Input } from '@pinguin/ui';
 import { PageLayout } from '@/components/layout/PageLayout';
 
 interface Section {
@@ -335,7 +336,7 @@ const SECTIONS: Section[] = [
     title: 'avantages donateurs',
     description: 'fonctionnalités exclusives débloquées par un don de 5€ minimum sur ko-fi.',
     features: [
-      'thèmes dashboard exclusifs : gold, aurora, crimson, synthwave, everforest, cobalt2, et plus à venir.',
+      'trois thèmes réservés aux soutiens : catppuccin, dracula et nord.',
       'flocons de neige animés dans la sidebar.',
       'badge donateur sur votre profil (icone coeur).',
       'rôle exclusif + salon privé sur le serveur discord officiel.',
@@ -347,105 +348,89 @@ const SECTIONS: Section[] = [
 ];
 
 export default function DocsPage() {
-  const [openSection, setOpenSection] = useState<string | null>('getting-started');
+  const [query, setQuery] = useState('');
+  const [activeId, setActiveId] = useState<string>(SECTIONS[0]?.id ?? '');
+
+  const visible = SECTIONS.filter((s) => {
+    const q = query.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      s.title.toLowerCase().includes(q) ||
+      s.description.toLowerCase().includes(q) ||
+      s.commands?.some((c) => c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q)) ||
+      s.features?.some((f) => f.toLowerCase().includes(q))
+    );
+  });
+
+  const active = SECTIONS.find((s) => s.id === activeId) ?? visible[0];
 
   return (
     <PageLayout
-      title="documentation"
-      eyebrow="05 · docs"
-      glyph="冊"
-      description="guide complet de tous les modules et commandes de pinguin boat."
+      title="Documentation"
+      description="Toutes les commandes, par module."
+      actions={
+        <Input
+          label="Rechercher"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          style={{ maxWidth: '16rem' }}
+          aria-label="Rechercher dans la documentation"
+        />
+      }
     >
-      <div className="rows">
-        {SECTIONS.map((section, i) => {
-          const isOpen = openSection === section.id;
-          return (
-            <section key={section.id} className="faq__row">
-              <button
-                type="button"
-                onClick={() => setOpenSection(isOpen ? null : section.id)}
-                aria-expanded={isOpen}
-                style={{
-                  width: '100%',
-                  display: 'grid',
-                  gridTemplateColumns: '2.4rem minmax(0,1fr) auto',
-                  gap: '1rem',
-                  alignItems: 'baseline',
-                  padding: '0.95rem 0',
-                  textAlign: 'left',
-                  background: 'transparent',
-                  border: 'none',
-                  color: 'inherit',
-                  cursor: 'pointer',
-                }}
-              >
-                <span className="num">{String(i + 1).padStart(2, '0')}</span>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.55rem', flexWrap: 'wrap' }}>
-                    <span aria-hidden="true" style={{ color: 'var(--ink-dim)', display: 'inline-flex' }}>{section.icon}</span>
-                    <span className="rows__title">{section.title}</span>
+      <div className="docs-layout">
+        <nav className="docs-nav" aria-label="Sommaire">
+          {visible.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              className={section.id === active?.id ? 'docs-nav__item is-active' : 'docs-nav__item'}
+              onClick={() => setActiveId(section.id)}
+            >
+              <span aria-hidden="true" className="docs-nav__icon">{section.icon}</span>
+              {section.title}
+            </button>
+          ))}
+          {visible.length === 0 && <p className="note">Aucun résultat.</p>}
+        </nav>
+
+        <div className="docs-content">
+          {active && (
+            <>
+              <h2 className="section-title">{active.title}</h2>
+              <p className="note">{active.description}</p>
+
+              {active.features && (
+                <div>
+                  <div className="docs-content__label">
+                    <Hash size={14} aria-hidden="true" /> Fonctionnalités
                   </div>
-                  <div className="rows__desc">{section.description}</div>
-                </div>
-                <span className="tag">{isOpen ? 'open' : 'read'}</span>
-              </button>
-
-              {isOpen && (
-                <div style={{ padding: '0 0 1.2rem 3.4rem' }}>
-                  {section.features && (
-                    <div style={{ marginTop: '0.4rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
-                        <Hash size={12} aria-hidden="true" />
-                        <span className="label">fonctionnalités</span>
-                      </div>
-                      <ul style={{ margin: 0, paddingLeft: '1rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                        {section.features.map((f, idx) => (
-                          <li key={idx} className="note" style={{ maxWidth: '72ch' }}>{f}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  {section.commands && (
-                    <div style={{ marginTop: '0.9rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
-                        <Terminal size={12} aria-hidden="true" />
-                        <span className="label">commandes</span>
-                      </div>
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                        {section.commands.map((cmd) => (
-                          <div
-                            key={cmd.name}
-                            style={{
-                              display: 'grid',
-                              gridTemplateColumns: 'minmax(10rem, 16rem) minmax(0,1fr)',
-                              gap: '0.8rem',
-                              padding: '0.55rem 0',
-                              borderBottom: '1px solid var(--line-soft)',
-                              alignItems: 'start',
-                            }}
-                          >
-                            <code
-                              style={{
-                                fontSize: '0.72rem',
-                                color: 'var(--ink)',
-                                fontFamily: 'var(--f-mono)',
-                                whiteSpace: 'pre-wrap',
-                              }}
-                            >
-                              {cmd.usage ?? cmd.name}
-                            </code>
-                            <span className="note" style={{ maxWidth: '60ch' }}>{cmd.desc}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <ul className="docs-list">
+                    {active.features.map((f, idx) => (
+                      <li key={idx} className="note">{f}</li>
+                    ))}
+                  </ul>
                 </div>
               )}
-            </section>
-          );
-        })}
+
+              {active.commands && (
+                <div>
+                  <div className="docs-content__label">
+                    <Terminal size={14} aria-hidden="true" /> Commandes
+                  </div>
+                  <div className="docs-commands">
+                    {active.commands.map((cmd) => (
+                      <div key={cmd.name} className="docs-command">
+                        <code>{cmd.usage ?? cmd.name}</code>
+                        <span className="note">{cmd.desc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </PageLayout>
   );

@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
-import { m as motion } from 'motion/react';
 import {
   Server, Play, RotateCcw, Activity, CheckCircle,
   XCircle, Clock, Terminal, RefreshCw
@@ -68,14 +67,14 @@ export default function OwnerServicesPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <div className="mb-6">
         <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Gestion des services</h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">Surveillez et gérez les services de Pinguin BOAT.</p>
@@ -168,6 +167,6 @@ export default function OwnerServicesPage() {
           ))}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

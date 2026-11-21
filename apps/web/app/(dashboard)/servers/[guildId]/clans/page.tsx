@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   Users, Trophy, Settings, Eye, Crown
 } from 'lucide-react';
@@ -83,14 +82,14 @@ export default function ClansPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Clans"
         description="Gérez les clans du serveur."
@@ -196,6 +195,6 @@ export default function ClansPage() {
           </SectionCard>
         </div>
       </PageLayout>
-    </motion.div>
+    </div>
   );
 }

@@ -212,7 +212,7 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 ### 7.3 Thèmes
 
-- [ ] Les 10 thèmes sont disponibles et fonctionnels
+- [ ] Les 6 thèmes sont disponibles et fonctionnels
 - [ ] Les thèmes sont persistés par utilisateur (localStorage)
 - [ ] Les variables CSS de thème sont correctement injectées
 - [ ] L'accessibilité (contraste) est respectée pour tous les thèmes

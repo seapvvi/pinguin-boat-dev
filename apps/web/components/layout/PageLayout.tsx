@@ -1,35 +1,21 @@
 'use client';
 import React from 'react';
-import { pageVariants, pageVariantsReduced } from '@/lib/motion';
-import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 interface PageLayoutProps {
   title: string;
   description?: string;
-  eyebrow?: string;
-  glyph?: string;
   actions?: React.ReactNode;
   children: React.ReactNode;
+  /** Kept for compatibility with existing call sites — no longer rendered. */
+  eyebrow?: string;
+  glyph?: string;
 }
 
-export function PageLayout({ title, description, eyebrow, glyph, actions, children }: PageLayoutProps) {
-  const reduced = useReducedMotion();
-  const variants = reduced ? pageVariantsReduced : pageVariants;
-
+export function PageLayout({ title, description, actions, children }: PageLayoutProps) {
   return (
-    <div className="w-full" data-variants={variants === pageVariants ? 'motion' : 'reduced'}>
+    <div className="w-full">
       <div className="page-head">
         <div>
-          {eyebrow && (
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.55rem', marginBottom: '0.5rem' }}>
-              {glyph && (
-                <span className="cjk" aria-hidden="true" style={{ fontSize: '1.15rem' }}>
-                  {glyph}
-                </span>
-              )}
-              <span className="label">{eyebrow}</span>
-            </div>
-          )}
           <h1 className="page-head__title">{title}</h1>
           {description && <p className="page-head__lead">{description}</p>}
         </div>

@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState, useRef } from 'react';
-import { m as motion } from 'motion/react';
 import {
   RefreshCw, RotateCcw, Terminal, CheckCircle,
   XCircle, Clock, Loader
@@ -100,14 +99,14 @@ export default function OwnerDeployPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Déploiement</h1>
@@ -236,6 +235,6 @@ export default function OwnerDeployPage() {
       </Modal>
 
       <DeploymentProgressModal deploymentId={deployId} onClose={() => setDeployId(null)} />
-    </motion.div>
+    </div>
   );
 }

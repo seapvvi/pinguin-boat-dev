@@ -3,6 +3,7 @@ import {
   mkdtempSync,
   mkdirSync,
   symlinkSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
@@ -46,7 +47,12 @@ const MANAGED_KEYS = [
   "OWNER_PASSWORD",
 ];
 
-function loadAt(moduleFile: string, cwd: string, afterLoad?: () => void) {
+function loadAt(
+  moduleFile: string,
+  cwd: string,
+  afterLoad?: () => void,
+  preEnv?: Record<string, string>,
+) {
   const savedCwd = process.cwd();
   for (const key of MANAGED_KEYS) delete process.env[key];
   for (const key of [
@@ -57,15 +63,38 @@ function loadAt(moduleFile: string, cwd: string, afterLoad?: () => void) {
     "DATABASE_URL",
   ])
     delete process.env[key];
+  // Values that come from the real environment must win over the .env file.
+  for (const [key, value] of Object.entries(preEnv ?? {})) {
+    process.env[key] = value;
+  }
   process.chdir(cwd);
   try {
     const loaded = createRequire(moduleFile)(moduleFile) as {
       getConfig: () => { DISCORD_TOKEN: string };
+      refreshConfigFromEnv: () => boolean;
     };
     afterLoad?.();
     return loaded;
   } finally {
     process.chdir(savedCwd);
+  }
+}
+
+/** Rewrite the file and make sure its mtime moves forward. */
+function rewriteEnv(file: string, contents: string): void {
+  writeFileSync(file, contents);
+  const later = new Date(Date.now() + 5000);
+  utimesSync(file, later, later);
+}
+
+/** Run a callback from a given directory: the env lookup walks up from the cwd. */
+function withCwd<T>(dir: string, fn: () => T): T {
+  const saved = process.cwd();
+  process.chdir(dir);
+  try {
+    return fn();
+  } finally {
+    process.chdir(saved);
   }
 }
 
@@ -107,5 +136,79 @@ describe("config env file lookup", () => {
     loadAt(moduleFile, appCwd);
 
     expect(process.env.YOUTUBE_API_KEY).toBe("from-root-env");
+  });
+});
+
+describe("config refresh", () => {
+  afterEach(() => {
+    delete process.env.OWNER_PASSWORD;
+  });
+
+  it("applies a value changed in the .env file after the module was loaded", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "pinguin-cfg-"));
+    const envFile = path.join(root, ".env");
+    writeFileSync(envFile, "OWNER_PASSWORD=old-password-123\n");
+    const moduleFile = copyModuleTo(
+      path.join(root, "packages", "config", "src"),
+    );
+
+    const loaded = loadAt(
+      moduleFile,
+      path.join(root, "packages", "config", "src"),
+    );
+    expect(process.env.OWNER_PASSWORD).toBe("old-password-123");
+
+    rewriteEnv(envFile, "OWNER_PASSWORD=new-password-123\n");
+
+    withCwd(root, () => {
+      expect(loaded.refreshConfigFromEnv()).toBe(true);
+    });
+    expect(process.env.OWNER_PASSWORD).toBe("new-password-123");
+  });
+
+  it("never overrides a value owned by the real environment", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "pinguin-cfg-"));
+    const envFile = path.join(root, ".env");
+    writeFileSync(envFile, "YOUTUBE_API_KEY=from-the-file\n");
+    const moduleFile = copyModuleTo(
+      path.join(root, "packages", "config", "src"),
+    );
+
+    const loaded = loadAt(
+      moduleFile,
+      path.join(root, "packages", "config", "src"),
+      undefined,
+      { YOUTUBE_API_KEY: "from-the-environment" },
+    );
+    expect(process.env.YOUTUBE_API_KEY).toBe("from-the-environment");
+
+    rewriteEnv(envFile, "YOUTUBE_API_KEY=from-the-file-again\n");
+
+    withCwd(root, () => {
+      expect(loaded.refreshConfigFromEnv()).toBe(false);
+    });
+    expect(process.env.YOUTUBE_API_KEY).toBe("from-the-environment");
+  });
+
+  it("lets the .env file win over the environment for the owner password", () => {
+    const root = mkdtempSync(path.join(tmpdir(), "pinguin-cfg-"));
+    const envFile = path.join(root, ".env");
+    writeFileSync(envFile, "OWNER_PASSWORD=from-the-file\n");
+    const moduleFile = copyModuleTo(
+      path.join(root, "packages", "config", "src"),
+    );
+
+    const loaded = loadAt(
+      moduleFile,
+      path.join(root, "packages", "config", "src"),
+      undefined,
+      { OWNER_PASSWORD: "stale-environment-value" },
+    );
+    expect(process.env.OWNER_PASSWORD).toBe("stale-environment-value");
+
+    withCwd(root, () => {
+      expect(loaded.refreshConfigFromEnv()).toBe(true);
+    });
+    expect(process.env.OWNER_PASSWORD).toBe("from-the-file");
   });
 });

@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   Gift, Trophy, BarChart3,
   RotateCcw, XCircle, Trash2,
@@ -167,14 +166,14 @@ export default function GiveawaysPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={() => load(page)} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Giveaways"
         description="Gérez les concours et giveaways."
@@ -307,6 +306,6 @@ export default function GiveawaysPage() {
           </div>
         ) : null}
       </Modal>
-    </motion.div>
+    </div>
   );
 }

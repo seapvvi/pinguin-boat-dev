@@ -33,7 +33,7 @@ export default function SourcePieChart({ breakdown, sourceLabels }: SourcePieCha
           contentStyle={{ backgroundColor: 'var(--bg-surface-alt)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-sm)' }}
           formatter={(value, name) => [value ?? 0, sourceLabels[String(name ?? '')] ?? String(name ?? '')]}
         />
-        <Legend formatter={(value) => <span style={{ color: 'var(--text-secondary)', fontSize: '12px' }}>{sourceLabels[String(value)] ?? String(value)}</span>} />
+        <Legend formatter={(value: unknown) => <span style={{ color: 'var(--text-secondary)', fontSize: '12px' }}>{sourceLabels[String(value)] ?? String(value)}</span>} />
       </PieChart>
     </ResponsiveContainer>
   );

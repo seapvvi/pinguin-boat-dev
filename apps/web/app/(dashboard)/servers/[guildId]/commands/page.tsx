@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   Shield, MessageSquare, Terminal, Activity,
   Music, Gift, Gamepad2, Star, ClipboardList, Users,
@@ -214,14 +213,14 @@ export default function CommandsPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <div className="mb-6">
         <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Commandes</h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">Référence des commandes disponibles pour ce serveur.</p>
@@ -305,6 +304,6 @@ export default function CommandsPage() {
           ))}
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

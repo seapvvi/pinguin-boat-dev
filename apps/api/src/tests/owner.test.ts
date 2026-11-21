@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { hash, compare } from 'bcrypt';
+import { hash } from 'bcrypt';
 import { verifyOwnerPassword } from '../services/ownerPassword';
 
 vi.mock('@pinguin/db', () => ({
@@ -24,11 +24,14 @@ vi.mock('@pinguin/db', () => ({
   },
 }));
 
+const CONFIGURED_PASSWORD = 'test-owner-password-123';
+
 vi.mock('@pinguin/config', () => ({
   getConfig: vi.fn(() => ({
     DISCORD_OWNER_ID: '123456789',
-    OWNER_PASSWORD: 'test-owner-password-123',
+    OWNER_PASSWORD: CONFIGURED_PASSWORD,
   })),
+  refreshConfigFromEnv: vi.fn(() => false),
 }));
 
 import { prisma } from '@pinguin/db';
@@ -38,16 +41,15 @@ beforeEach(() => {
 });
 
 describe('ownerPassword service', () => {
-  it('verifies correct password against stored bcrypt hash', async () => {
-    const plaintext = 'my-secure-password';
-    const hashed = await hash(plaintext, 4);
+  it('verifies the configured password against the stored bcrypt hash', async () => {
+    const hashed = await hash(CONFIGURED_PASSWORD, 4);
     (prisma.ownerPassword.findFirst as ReturnType<typeof vi.fn>).mockResolvedValue({ hash: hashed });
-    const result = await verifyOwnerPassword(plaintext);
+    const result = await verifyOwnerPassword(CONFIGURED_PASSWORD);
     expect(result).toBe(true);
   });
 
   it('rejects incorrect password against stored bcrypt hash', async () => {
-    const hashed = await hash('correct-password', 4);
+    const hashed = await hash(CONFIGURED_PASSWORD, 4);
     (prisma.ownerPassword.findFirst as ReturnType<typeof vi.fn>).mockResolvedValue({ hash: hashed });
     const result = await verifyOwnerPassword('wrong-password');
     expect(result).toBe(false);
@@ -72,6 +74,23 @@ describe('ownerPassword service', () => {
       OWNER_PASSWORD: 'env-password-123',
     });
     const result = await verifyOwnerPassword('env-password-123');
+    expect(result).toBe(true);
+    expect(prisma.ownerPassword.deleteMany).toHaveBeenCalled();
+    expect(prisma.ownerPassword.create).toHaveBeenCalled();
+  });
+
+  it('rebuilds the stored hash when the configured password changed', async () => {
+    // The row still holds the hash of the previous password.
+    const stale = await hash('previous-password', 4);
+    (prisma.ownerPassword.findFirst as ReturnType<typeof vi.fn>).mockResolvedValue({ hash: stale });
+    const mod = await import('@pinguin/config');
+    (mod.getConfig as ReturnType<typeof vi.fn>).mockReturnValue({
+      DISCORD_OWNER_ID: '123',
+      OWNER_PASSWORD: 'brand-new-password',
+    });
+
+    const result = await verifyOwnerPassword('brand-new-password');
+
     expect(result).toBe(true);
     expect(prisma.ownerPassword.deleteMany).toHaveBeenCalled();
     expect(prisma.ownerPassword.create).toHaveBeenCalled();
@@ -125,7 +144,7 @@ describe('requireOwnerDiscordId middleware', () => {
 
 describe('full password verification flow', () => {
   it('updates session ownerVerifiedAt on valid password', async () => {
-    const plaintext = 'valid-password-123';
+    const plaintext = CONFIGURED_PASSWORD;
     const hashed = await hash(plaintext, 4);
     (prisma.ownerPassword.findFirst as ReturnType<typeof vi.fn>).mockResolvedValue({ hash: hashed });
     (prisma.owner2FA.findUnique as ReturnType<typeof vi.fn>).mockResolvedValue({ enabled: false });
@@ -153,7 +172,7 @@ describe('full password verification flow', () => {
   });
 
   it('does not update session on invalid password', async () => {
-    const hashed = await hash('real-password', 4);
+    const hashed = await hash(CONFIGURED_PASSWORD, 4);
     (prisma.ownerPassword.findFirst as ReturnType<typeof vi.fn>).mockResolvedValue({ hash: hashed });
     const valid = await verifyOwnerPassword('wrong-password');
     expect(valid).toBe(false);

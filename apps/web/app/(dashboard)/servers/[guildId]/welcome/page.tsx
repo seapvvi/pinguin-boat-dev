@@ -27,13 +27,9 @@ const PLACEHOLDERS = [
 
 function FadeInSection({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <div className="js-fade" style={{ transitionDelay: `${delay}s` }}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -151,14 +147,14 @@ export default function WelcomePage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
   if (!local && !isFetching) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <PageLayout title="Bienvenue / Au revoir" description="…">
           <SectionCard title="Chargement…">
             <div className="space-y-3">
@@ -168,14 +164,14 @@ export default function WelcomePage() {
             </div>
           </SectionCard>
         </PageLayout>
-      </motion.div>
+      </div>
     );
   }
 
   const displayLocal = local ?? lastLocalRef.current;
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PermissionGate permission="manageGuild">
         <PageLayout
           title="Bienvenue / Au revoir"
@@ -454,6 +450,6 @@ export default function WelcomePage() {
           </FadeInSection>
         </PageLayout>
       </PermissionGate>
-    </motion.div>
+    </div>
   );
 }

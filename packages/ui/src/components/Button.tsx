@@ -15,26 +15,21 @@ interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>
 }
 
 const base =
-  'inline-flex items-center justify-center gap-2 font-mono lowercase whitespace-nowrap select-none ' +
-  'border transition-colors duration-200 disabled:opacity-40 disabled:cursor-not-allowed';
+  'btn-ui inline-flex items-center justify-center gap-2 font-sans whitespace-nowrap select-none ' +
+  'border transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed';
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'text-[0.62rem] tracking-[0.12em] px-3 py-[0.35rem] min-h-[1.9rem]',
-  md: 'text-[0.68rem] tracking-[0.14em] px-[0.9rem] py-[0.45rem] min-h-[2.2rem]',
-  lg: 'text-[0.68rem] tracking-[0.14em] px-[1.3rem] py-[0.9rem] min-h-[2.9rem]',
+  sm: 'btn-ui--sm',
+  md: 'btn-ui--md',
+  lg: 'btn-ui--lg',
 };
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    'bg-[var(--ink)] text-[var(--paper)] border-[var(--ink)] hover:bg-transparent hover:text-[var(--ink)]',
-  secondary:
-    'bg-transparent text-[var(--ink)] border-[var(--line)] hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)]',
-  ghost:
-    'bg-transparent text-[var(--ink-dim)] border-transparent hover:text-[var(--ink-bright)] hover:bg-[rgba(212,197,181,0.05)]',
-  danger:
-    'bg-transparent text-[var(--ink)] border-[var(--line)] hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)]',
-  success:
-    'bg-transparent text-[var(--ink)] border-[var(--line)] hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)]',
+  primary: 'btn-ui--primary',
+  secondary: 'btn-ui--secondary',
+  ghost: 'btn-ui--ghost',
+  danger: 'btn-ui--danger',
+  success: 'btn-ui--success',
 };
 
 export function Button({
@@ -53,9 +48,8 @@ export function Button({
       {...props}
       type={type}
       disabled={disabled || loading || preview}
-      title={preview ? 'disabled in preview' : props.title}
+      title={preview ? 'Désactivé en aperçu' : props.title}
       className={cn(base, sizes[size], variants[variant], className)}
-      style={{ borderRadius: 0, ...props.style }}
     >
       {loading && (
         <span

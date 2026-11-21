@@ -172,7 +172,13 @@ async function main() {
     },
   );
 
-  await ensureOwnerPasswordHash();
+  // A failure here (db unreachable, bcrypt hiccup) must not keep the whole api
+  // down: the hash is rebuilt lazily when the owner submits the password.
+  try {
+    await ensureOwnerPasswordHash();
+  } catch (err) {
+    app.log.error({ err }, "impossible de synchroniser le hash owner");
+  }
 
   // Per-domain rate limits: sensitive or expensive surfaces get a tighter
   // budget than the global 100 req/min, and the plugin emits the

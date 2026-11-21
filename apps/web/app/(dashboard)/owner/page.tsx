@@ -411,14 +411,14 @@ export default function OwnerDashboardPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={() => load()} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }} className="space-y-8">
+    <div className="js-fade space-y-8">
       {/* Header */}
       <div className="flex justify-between items-start mb-2">
         <div>
@@ -905,6 +905,6 @@ export default function OwnerDashboardPage() {
         type="error"
         onDismiss={() => setToastMsg(null)}
       />
-    </motion.div>
+    </div>
   );
 }

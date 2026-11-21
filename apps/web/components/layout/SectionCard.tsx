@@ -5,7 +5,6 @@ import { Toggle } from '@pinguin/ui';
 interface SectionCardProps {
   title: string;
   description?: string;
-  glyph?: string;
   icon?: React.ReactNode;
   accent?: string;
   headerAction?: React.ReactNode;
@@ -13,12 +12,13 @@ interface SectionCardProps {
   defaultExpanded?: boolean;
   isActive?: boolean;
   children: React.ReactNode;
+  /** Kept for compatibility with existing call sites — decorative glyphs are gone. */
+  glyph?: string;
 }
 
 export function SectionCard({
   title,
   description,
-  glyph,
   icon,
   accent,
   headerAction,
@@ -39,32 +39,24 @@ export function SectionCard({
   return (
     <section
       className="panel panel--flush"
-      style={accent ? { borderLeft: `1px solid ${accent}` } : undefined}
+      style={accent ? { borderLeft: `2px solid ${accent}` } : undefined}
     >
-      <div className="panel__head" style={{ padding: '0.8rem 0.9rem 0', margin: 0, borderBottom: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.55rem', minWidth: 0 }}>
-          {glyph ? (
-            <span className="cjk" aria-hidden="true" style={{ fontSize: '1.05rem', opacity: 0.9 }}>
-              {glyph}
-            </span>
-          ) : icon ? (
-            <span aria-hidden="true" style={{ opacity: 0.8, color: 'var(--ink-dim)', display: 'inline-flex' }}>
+      <div className="panel__head">
+        <div className="panel__head-main">
+          {icon && (
+            <span aria-hidden="true" className="panel__icon">
               {icon}
             </span>
-          ) : null}
-          <div style={{ minWidth: 0 }}>
+          )}
+          <div className="panel__head-text">
             <h2 className="panel__title">{title}</h2>
-            {description && (
-              <p className="caption" style={{ marginTop: '0.2rem', letterSpacing: '0.04em' }}>
-                {description}
-              </p>
-            )}
+            {description && <p className="caption">{description}</p>}
           </div>
           {isActive && <span className="tag tag--live">on</span>}
           {justEnabled && <span className="tag tag--ink">set</span>}
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+        <div className="panel__head-actions">
           {headerAction && React.isValidElement<{ checked: boolean; onChange: (v: boolean) => void }>(headerAction) && headerAction.type === Toggle
             ? React.cloneElement(headerAction, {
                 onChange: (checked: boolean) => {
@@ -79,18 +71,13 @@ export function SectionCard({
               type="button"
               className="btn btn--icon"
               aria-expanded={expanded}
-              aria-label={expanded ? 'collapse' : 'expand'}
+              aria-label={expanded ? 'Réduire' : 'Développer'}
               onClick={() => setExpanded((v) => !v)}
-              style={{ width: '1.7rem', height: '1.7rem', border: 'none' }}
             >
               <span
                 aria-hidden="true"
-                style={{
-                  fontSize: '0.6rem',
-                  display: 'inline-block',
-                  transform: expanded ? 'rotate(0deg)' : 'rotate(-90deg)',
-                  transition: 'transform 240ms var(--ease-fade)',
-                }}
+                className="panel__chev"
+                style={{ transform: expanded ? 'rotate(0deg)' : 'rotate(-90deg)' }}
               >
                 ▾
               </span>
@@ -99,11 +86,7 @@ export function SectionCard({
         </div>
       </div>
 
-      {(!expandable || expanded) && (
-        <div style={{ padding: '0.9rem', borderTop: '1px solid var(--line-soft)', marginTop: '0.8rem' }}>
-          {children}
-        </div>
-      )}
+      {(!expandable || expanded) && <div className="panel__body">{children}</div>}
     </section>
   );
 }

@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
-import { m as motion } from 'motion/react';
 import { Users, RefreshCw, LogOut, Megaphone, Clock, Send } from 'lucide-react';
 import { Card, Button, Skeleton, EmptyState, Input, Modal } from '@pinguin/ui';
 import { api } from '@/lib/api';
@@ -84,7 +83,7 @@ export default function ConnectedUsersPage() {
       : null;
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Utilisateurs connectés</h1>
@@ -210,6 +209,6 @@ export default function ConnectedUsersPage() {
           </div>
         </div>
       </Modal>
-    </motion.div>
+    </div>
   );
 }

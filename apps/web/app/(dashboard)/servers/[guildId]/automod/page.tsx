@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import { Shield, AlertTriangle } from 'lucide-react';
 import { Toggle, Input, Button } from '@pinguin/ui';
 import { ErrorMessage } from '@pinguin/ui';
@@ -94,9 +93,9 @@ export default function AutoModPage() {
 
   if (error && !settings) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 

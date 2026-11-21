@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   AlertTriangle, Ban, MicOff, UserX,
   Plus, ChevronLeft, ChevronRight
@@ -44,13 +43,9 @@ const caseTypeVariants: Record<string, 'warning' | 'error' | 'info' | 'default'>
 
 function FadeInSection({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay, ease: [0.16, 1, 0.3, 1] }}
-    >
+    <div className="js-fade" style={{ transitionDelay: `${delay}s` }}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -250,14 +245,14 @@ export default function ModerationPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={() => load(page)} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PermissionGate permission="manageMessages">
         <PageLayout
           title="Modération"
@@ -438,6 +433,6 @@ export default function ModerationPage() {
           </div>
         )}
       </PermissionGate>
-    </motion.div>
+    </div>
   );
 }

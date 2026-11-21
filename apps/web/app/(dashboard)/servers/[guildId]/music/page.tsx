@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   Play, Pause, SkipForward, SkipBack, Square, Volume2, Shuffle, Repeat,
   ListMusic, Settings, Headphones, MicVocal
@@ -94,16 +93,16 @@ export default function MusicPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   if (!local) return null;
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Musique"
         description="Contrôlez la lecture musicale."
@@ -269,6 +268,6 @@ export default function MusicPage() {
           </SectionCard>
         </div>
       </PageLayout>
-    </motion.div>
+    </div>
   );
 }

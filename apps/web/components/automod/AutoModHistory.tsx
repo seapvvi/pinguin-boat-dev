@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { m as motion } from 'motion/react';
 import { Card, Select, Skeleton, Badge, Table, type Column } from '@pinguin/ui'
 import { api } from '@/lib/api'
 import { formatDate } from '@/lib/utils'
@@ -111,7 +110,7 @@ export function AutoModHistory({ guildId }: Props) {
   ]
 
   return (
-    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="space-y-4">
+    <div className="js-fade space-y-4">
       <div className="flex items-center gap-4">
         <div className="w-48">
           <Select
@@ -165,6 +164,6 @@ export function AutoModHistory({ guildId }: Props) {
           </button>
         </div>
       )}
-    </motion.div>
+    </div>
   )
 }

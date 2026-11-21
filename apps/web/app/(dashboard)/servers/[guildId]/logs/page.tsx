@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   MessageSquare, Users, Hash, Activity
 } from 'lucide-react';
@@ -146,16 +145,16 @@ export default function LogsPage() {
 
   if (error && !local) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   if (!local) {
     // Fail-safe: éviter l’écran vide pendant les re-fetch/updates.
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <PageLayout title="Logs" description="Chargement…">
           <SectionCard title="Configuration des logs">
             <div className="space-y-3">
@@ -165,13 +164,13 @@ export default function LogsPage() {
             </div>
           </SectionCard>
         </PageLayout>
-      </motion.div>
+      </div>
     );
   }
 
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PermissionGate permission="manageMessages">
         <PageLayout
           title="Logs"
@@ -290,6 +289,6 @@ export default function LogsPage() {
             </ModuleGrid>
         </PageLayout>
       </PermissionGate>
-    </motion.div>
+    </div>
   );
 }

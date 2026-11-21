@@ -6,10 +6,9 @@ import {
   Gamepad2, Star, ClipboardList, Users, Music,
   Hash, Clock, Command,
 } from 'lucide-react';
-import { Badge, Toggle, Button, KPICard } from '@pinguin/ui';
+import { Toggle, Button, KPICard, StatGrid } from '@pinguin/ui';
 import { EmptyState, ErrorMessage } from '@pinguin/ui';
 import { SkeletonPage } from '@/components/layout/SkeletonPage';
-import { Plate } from '@/components/Plate';
 import { fetchGuildSettings, fetchModCases, updateGuildSettings, fetchAuditLogs } from '@/lib/api';
 import { formatNumber, formatDate } from '@/lib/utils';
 import type { GuildConfig, ModCase } from '@pinguin/shared';
@@ -40,18 +39,18 @@ export default function GuildOverviewPage() {
   const onboarding = useOnboarding(guildId);
 
   const modules = [
-    { key: ModuleName.MODERATION, label: 'moderation', icon: <Shield size={14} /> },
-    { key: ModuleName.PROTECTION, label: 'protection', icon: <Scale size={14} /> },
-    { key: ModuleName.TICKETS, label: 'tickets', icon: <MessageSquare size={14} /> },
-    { key: ModuleName.LOGS, label: 'logs', icon: <Terminal size={14} /> },
-    { key: ModuleName.LEVELS, label: 'levels', icon: <Activity size={14} /> },
-    { key: ModuleName.ECONOMY, label: 'economy', icon: <Activity size={14} /> },
-    { key: ModuleName.MUSIC, label: 'music', icon: <Music size={14} /> },
-    { key: ModuleName.GIVEAWAYS, label: 'giveaways', icon: <Gift size={14} /> },
-    { key: ModuleName.MINIGAMES, label: 'minigames', icon: <Gamepad2 size={14} /> },
-    { key: ModuleName.STARBOARD, label: 'starboard', icon: <Star size={14} /> },
-    { key: ModuleName.FORMS, label: 'forms', icon: <ClipboardList size={14} /> },
-    { key: ModuleName.CLANS, label: 'clans', icon: <Users size={14} /> },
+    { key: ModuleName.MODERATION, label: 'Modération', icon: <Shield size={16} /> },
+    { key: ModuleName.PROTECTION, label: 'Protection', icon: <Scale size={16} /> },
+    { key: ModuleName.TICKETS, label: 'Tickets', icon: <MessageSquare size={16} /> },
+    { key: ModuleName.LOGS, label: 'Journaux', icon: <Terminal size={16} /> },
+    { key: ModuleName.LEVELS, label: 'Niveaux', icon: <Activity size={16} /> },
+    { key: ModuleName.ECONOMY, label: 'Économie', icon: <Activity size={16} /> },
+    { key: ModuleName.MUSIC, label: 'Musique', icon: <Music size={16} /> },
+    { key: ModuleName.GIVEAWAYS, label: 'Giveaways', icon: <Gift size={16} /> },
+    { key: ModuleName.MINIGAMES, label: 'Mini-jeux', icon: <Gamepad2 size={16} /> },
+    { key: ModuleName.STARBOARD, label: 'Starboard', icon: <Star size={16} /> },
+    { key: ModuleName.FORMS, label: 'Formulaires', icon: <ClipboardList size={16} /> },
+    { key: ModuleName.CLANS, label: 'Clans', icon: <Users size={16} /> },
   ];
 
   const skeletonRows = modules.length > 4 ? 3 : modules.length <= 2 ? 1 : 2;
@@ -113,19 +112,17 @@ export default function GuildOverviewPage() {
   if (error) {
     if (error === 'this server is not reachable') {
       return (
-        <PageLayout title="server not found" eyebrow="01 · server" glyph="ç„¡">
+        <PageLayout title="Serveur introuvable">
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '1rem', paddingBlock: '2rem' }}>
-            <p className="note" style={{ fontSize: '0.86rem' }}>
-              this server is not listed for you, or the bot is not in it. both cases look the same from here.
-            </p>
-            <Button onClick={() => router.push('/servers')}>back to servers</Button>
+            <p className="note">Ce serveur n’est pas disponible pour vous, ou le bot n’y est pas.</p>
+            <Button onClick={() => router.push('/servers')}>Retour aux serveurs</Button>
           </div>
         </PageLayout>
       );
     }
     return (
-      <PageLayout title="server overview" eyebrow="01 · server" glyph="ä¼">
-        <ErrorMessage title="could not load" message={error} onRetry={load} />
+      <PageLayout title="Vue d’ensemble du serveur">
+        <ErrorMessage title="Chargement impossible" message={error} onRetry={load} />
       </PageLayout>
     );
   }
@@ -135,44 +132,35 @@ export default function GuildOverviewPage() {
   }
 
   const stats = [
-    { label: 'members', value: formatNumber(animatedMembers), icon: <Users size={14} /> },
-    { label: 'channels', value: formatNumber(animatedChannels), icon: <Hash size={14} /> },
-    { label: 'mod cases', value: formatNumber(animatedCases), icon: <Command size={14} /> },
-    { label: 'activity', value: recentActivity.length > 0 ? 'recent' : '—', icon: <Clock size={14} /> },
+    { label: 'Membres', value: formatNumber(animatedMembers), icon: <Users size={16} /> },
+    { label: 'Canaux', value: formatNumber(animatedChannels), icon: <Hash size={16} /> },
+    { label: 'Cas de modération', value: formatNumber(animatedCases), icon: <Command size={16} /> },
+    { label: 'Activité', value: recentActivity.length > 0 ? 'récente' : '—', icon: <Clock size={16} /> },
   ];
 
   return (
     <PageLayout
-      title="server overview"
-      eyebrow="01 · server"
-      glyph="ä¼"
-      description={`id ${guildId} · ${isModuleEnabled(ModuleName.MODERATION) ? 'moderation on' : 'moderation off'}`}
+      title="Vue d’ensemble du serveur"
+      description={`Identifiant : ${guildId}`}
       actions={
-        <>
-          <Badge variant="default">alpha</Badge>
-          <Button onClick={load} size="sm">
-            refresh
-          </Button>
-        </>
+        <Button onClick={load} size="sm">
+          Actualiser
+        </Button>
       }
     >
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))', borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
+      <StatGrid>
         {stats.map((s) => (
-          <div key={s.label} style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
-            <KPICard label={s.label} value={s.value} icon={s.icon} />
-          </div>
+          <KPICard key={s.label} label={s.label} value={s.value} icon={s.icon} />
         ))}
-      </div>
+      </StatGrid>
 
       <div className="content-grid">
         <div className="content-grid__body stack">
           <ModuleGrid>
-            <SectionCard title="modules" description="one switch per module" glyph="çµ„" expandable>
+            <SectionCard title="Modules" description="Un interrupteur par module" expandable>
               {toggleError && (
-                <div style={{ border: '1px solid var(--line)', padding: '0.5rem 0.6rem', marginBottom: '0.7rem' }}>
-                  <span className="caption" style={{ color: 'var(--ink)' }}>
-                    {toggleError}
-                  </span>
+                <div style={{ border: '1px solid var(--error)', borderRadius: 'var(--radius-sm)', padding: '0.5rem 0.6rem', marginBottom: '0.7rem' }}>
+                  <span className="field__error">{toggleError}</span>
                 </div>
               )}
 
@@ -187,11 +175,11 @@ export default function GuildOverviewPage() {
                         </span>
                         <div>
                           <div className="switch-row__title">{mod.label}</div>
-                          <div className="switch-row__desc">{enabled ? 'on for this server' : 'off for this server'}</div>
+                          <div className="switch-row__desc">{enabled ? 'activé sur ce serveur' : 'désactivé sur ce serveur'}</div>
                         </div>
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                        <span className="tag">{enabled ? 'on' : 'off'}</span>
+                        <span className="badge badge--default">{enabled ? 'activé' : 'désactivé'}</span>
                         <Toggle
                           checked={enabled}
                           onChange={(v) => handleModuleToggle(mod.key, v)}
@@ -205,18 +193,18 @@ export default function GuildOverviewPage() {
               </div>
             </SectionCard>
 
-            <SectionCard title="recent mod cases" description="last five" glyph="éŒ²">
+            <SectionCard title="Cas récents" description="Les cinq derniers">
               {cases.length === 0 ? (
-                <EmptyState title="no cases" description="nothing has been actioned on this server yet." />
+                <EmptyState title="Aucun cas" description="Aucune action n’a encore été enregistrée sur ce serveur." />
               ) : (
                 <div className="w-full overflow-x-auto">
-                  <table className="table">
+                  <table className="table" aria-label="Cas de modération récents">
                     <thead>
                       <tr>
-                        <th>user</th>
-                        <th>type</th>
-                        <th>reason</th>
-                        <th>date</th>
+                        <th scope="col">Utilisateur</th>
+                        <th scope="col">Type</th>
+                        <th scope="col">Raison</th>
+                        <th scope="col">Date</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -241,10 +229,9 @@ export default function GuildOverviewPage() {
         </div>
 
         <aside className="content-grid__plate">
-          <Plate name="rocket" priority />
-          <SectionCard title="audit trail" description="last ten" glyph="è¨˜">
+          <SectionCard title="Journal d’audit" description="Les dix dernières entrées">
             {recentActivity.length === 0 ? (
-              <p className="caption">nothing recorded yet.</p>
+              <p className="caption">Rien d’enregistré pour l’instant.</p>
             ) : (
               <div>
                 {recentActivity.map((act, i: number) => (

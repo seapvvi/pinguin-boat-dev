@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState, useCallback } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import { Gamepad2, Coins, Trophy, Dice1, Dice2, Swords, Target, Dices, Brain, Table2, Rocket } from 'lucide-react';
 import { Button, Skeleton, EmptyState, ErrorMessage, Input, Toggle } from '@pinguin/ui';
 import {
@@ -150,14 +149,14 @@ export default function MinigamesPage() {
 
   if (error && !settings) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Minijeux"
         description="Définissez un salon dédié et suivez les meilleurs joueurs."
@@ -278,6 +277,6 @@ export default function MinigamesPage() {
           </div>
         )}
       </PageLayout>
-    </motion.div>
+    </div>
   );
 }

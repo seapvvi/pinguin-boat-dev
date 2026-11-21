@@ -204,14 +204,6 @@ export default function SetupPage() {
         position: "relative",
       }}
     >
-      <span
-        className="watermark"
-        style={{ left: "78%", top: "18%", transform: "translate(-50%, -50%)" }}
-        aria-hidden="true"
-      >
-        設
-      </span>
-
       <div
         className="shell"
         style={{ maxWidth: "44rem", position: "relative", zIndex: 1 }}
@@ -223,19 +215,7 @@ export default function SetupPage() {
             marginBottom: "1.4rem",
           }}
         >
-          <div
-            style={{ display: "flex", alignItems: "baseline", gap: "0.6rem" }}
-          >
-            <span
-              className="cjk"
-              aria-hidden="true"
-              style={{ fontSize: "1.3rem" }}
-            >
-              設
-            </span>
-            <span className="label">00 · first boot</span>
-          </div>
-          <h1 className="page-title" style={{ marginTop: "0.5rem" }}>
+          <h1 className="page-title">
             initial configuration
           </h1>
           <p className="note" style={{ marginTop: "0.5rem" }}>

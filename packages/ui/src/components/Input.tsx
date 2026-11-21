@@ -22,6 +22,7 @@ export function Input({
   ...props
 }: InputProps) {
   const inputId = id || (label ? label.toLowerCase().replace(/\s+/g, '-') : undefined);
+  const errorId = error ? `${inputId ?? 'input'}-error` : undefined;
   const preview = useSyncExternalStore(subscribePreview, getPreview, getPreview);
 
   return (
@@ -35,16 +36,16 @@ export function Input({
         id={inputId}
         className={cn(
           'input',
-          inputVariant === 'filled' && 'bg-[rgba(212,197,181,0.03)]',
-          error && 'border-[var(--error)]',
+          inputVariant === 'filled' && 'input--filled',
+          error && 'input--error',
           className,
         )}
-        style={{ borderRadius: 0 }}
+        aria-describedby={error ? errorId : props['aria-describedby']}
         {...props}
         disabled={props.disabled || preview}
       />
       {error && (
-        <span className="caption" style={{ color: 'var(--error)' }}>
+        <span id={errorId} className="field__error" role="alert">
           {error}
         </span>
       )}

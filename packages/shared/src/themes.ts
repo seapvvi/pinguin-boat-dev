@@ -1,4 +1,4 @@
-export const DEFAULT_THEME_ID = "classic";
+export const DEFAULT_THEME_ID = "light";
 
 export const THEME_NAME = DEFAULT_THEME_ID;
 
@@ -40,8 +40,8 @@ const defineTheme = (theme: ThemeConfig): ThemeConfig => theme;
 export const CLASSIC_THEME = defineTheme({
   id: "classic",
   name: "classic",
-  label: "classic",
-  description: "the original warm halftone paper. hairline rules, no gloss.",
+  label: "Ink",
+  description: "Warm ink on a dark sheet, for late sessions.",
   tier: "free",
   isDark: true,
   colors: {
@@ -51,10 +51,10 @@ export const CLASSIC_THEME = defineTheme({
     border: "rgba(222, 209, 191, 0.2)",
     text: "#ded1bf",
     textSecondary: "#b0a08c",
-    accent: "#e08a4c",
-    accentHover: "#eda471",
+    accent: "#ded1bf",
+    accentHover: "#f2ede3",
     success: "#a8b39a",
-    warning: "#e08a4c",
+    warning: "#d8b46a",
     error: "#d8b2a2",
     info: "#b0a08c",
     sidebar: "#0d0d0a",
@@ -66,8 +66,8 @@ export const CLASSIC_THEME = defineTheme({
 const DARK_THEME = defineTheme({
   id: "dark",
   name: "dark",
-  label: "dark",
-  description: "neutral charcoal with cool ink. softer than pure black.",
+  label: "Dark",
+  description: "A neutral anthracite grey, softer than pure black.",
   tier: "free",
   isDark: true,
   colors: {
@@ -89,89 +89,37 @@ const DARK_THEME = defineTheme({
   },
 });
 
-const OLED_THEME = defineTheme({
-  id: "oled",
-  name: "oled",
-  label: "oled",
-  description: "true black for oled screens. maximum contrast, zero glow.",
-  tier: "free",
-  isDark: true,
-  colors: {
-    background: "#000000",
-    surface: "#060606",
-    surfaceAlt: "#101010",
-    border: "rgba(255, 255, 255, 0.14)",
-    text: "#f4f4f5",
-    textSecondary: "#a1a1aa",
-    accent: "#e4e4e7",
-    accentHover: "#ffffff",
-    success: "#6ee7b7",
-    warning: "#fbbf24",
-    error: "#f87171",
-    info: "#93c5fd",
-    sidebar: "#000000",
-    sidebarActive: "#101010",
-    header: "#000000",
-  },
-});
-
 const LIGHT_THEME = defineTheme({
   id: "light",
   name: "light",
-  label: "light",
-  description: "warm cream paper and dark ink. the daylight reading mode.",
+  label: "Paper",
+  description: "Warm cream paper and dark ink, for reading in daylight.",
   tier: "free",
   isDark: false,
   colors: {
-    background: "#f4f0e6",
-    surface: "#fbf8f1",
-    surfaceAlt: "#ece6da",
-    border: "rgba(36, 33, 28, 0.2)",
-    text: "#26231e",
-    textSecondary: "#6f675c",
-    accent: "#a04f1e",
-    accentHover: "#8f4519",
-    success: "#4f7a4a",
-    warning: "#9a6b1f",
-    error: "#a33a2f",
-    info: "#3f5f7a",
-    sidebar: "#ece6da",
-    sidebarActive: "#e2dbcd",
-    header: "#ece6da",
-  },
-});
-
-const EVERFOREST_THEME = defineTheme({
-  id: "everforest",
-  name: "everforest",
-  label: "everforest",
-  description: "a soft green, low-contrast forest palette.",
-  tier: "supporter",
-  isDark: true,
-  colors: {
-    background: "#2d353b",
-    surface: "#232a2e",
-    surfaceAlt: "#343f44",
-    border: "rgba(211, 198, 170, 0.16)",
-    text: "#d3c6aa",
-    textSecondary: "#9da9a0",
-    accent: "#a7c080",
-    accentHover: "#b3cc8f",
-    success: "#a7c080",
-    warning: "#dbbc7f",
-    error: "#e67e80",
-    info: "#7fbbb3",
-    sidebar: "#232a2e",
-    sidebarActive: "#343f44",
-    header: "#232a2e",
+    background: "#f7f4ec",
+    surface: "#fbfaf6",
+    surfaceAlt: "#f1ece0",
+    border: "rgba(23, 21, 15, 0.14)",
+    text: "#17150f",
+    textSecondary: "#6b655a",
+    accent: "#17150f",
+    accentHover: "#0c0b08",
+    success: "#2e5b45",
+    warning: "#7a5a16",
+    error: "#8a3a2c",
+    info: "#3c4b5a",
+    sidebar: "#f1ece0",
+    sidebarActive: "#e7e1d4",
+    header: "#f7f4ec",
   },
 });
 
 const CATPPUCCIN_THEME = defineTheme({
   id: "catppuccin",
   name: "catppuccin",
-  label: "catppuccin",
-  description: "the community favourite. pastel mocha, easy on the eyes.",
+  label: "Catppuccin",
+  description: "Pastel mocha, gentle on the eyes.",
   tier: "supporter",
   isDark: true,
   colors: {
@@ -196,8 +144,8 @@ const CATPPUCCIN_THEME = defineTheme({
 const DRACULA_THEME = defineTheme({
   id: "dracula",
   name: "dracula",
-  label: "dracula",
-  description: "purple, pink and cyan on deep slate.",
+  label: "Dracula",
+  description: "Violet, rose and cyan on deep slate.",
   tier: "supporter",
   isDark: true,
   colors: {
@@ -219,89 +167,11 @@ const DRACULA_THEME = defineTheme({
   },
 });
 
-const TOKYO_NIGHT_THEME = defineTheme({
-  id: "tokyo-night",
-  name: "tokyo-night",
-  label: "tokyo night",
-  description: "deep blue night with calm neon accents.",
-  tier: "supporter",
-  isDark: true,
-  colors: {
-    background: "#1a1b26",
-    surface: "#16161e",
-    surfaceAlt: "#24283b",
-    border: "rgba(192, 202, 245, 0.14)",
-    text: "#c0caf5",
-    textSecondary: "#7a84a8",
-    accent: "#7aa2f7",
-    accentHover: "#8fb4ff",
-    success: "#9ece6a",
-    warning: "#e0af68",
-    error: "#f7768e",
-    info: "#7dcfff",
-    sidebar: "#16161e",
-    sidebarActive: "#24283b",
-    header: "#16161e",
-  },
-});
-
-const ROSE_PINE_THEME = defineTheme({
-  id: "rose-pine",
-  name: "rose-pine",
-  label: "rose pine",
-  description: "muted mauve and pine, a botanical dark theme.",
-  tier: "supporter",
-  isDark: true,
-  colors: {
-    background: "#191724",
-    surface: "#1f1d2e",
-    surfaceAlt: "#26233a",
-    border: "rgba(224, 222, 244, 0.14)",
-    text: "#e0def4",
-    textSecondary: "#908caa",
-    accent: "#c4a7e7",
-    accentHover: "#d2b8f0",
-    success: "#9ccfd8",
-    warning: "#f6c177",
-    error: "#eb6f92",
-    info: "#3e8fb0",
-    sidebar: "#1f1d2e",
-    sidebarActive: "#26233a",
-    header: "#1f1d2e",
-  },
-});
-
-const GRUVBOX_THEME = defineTheme({
-  id: "gruvbox",
-  name: "gruvbox",
-  label: "gruvbox",
-  description: "retro warm browns with bright retro colours.",
-  tier: "supporter",
-  isDark: true,
-  colors: {
-    background: "#282828",
-    surface: "#1d2021",
-    surfaceAlt: "#3c3836",
-    border: "rgba(235, 219, 178, 0.16)",
-    text: "#ebdbb2",
-    textSecondary: "#a89984",
-    accent: "#fabd2f",
-    accentHover: "#fecc5e",
-    success: "#b8bb26",
-    warning: "#fabd2f",
-    error: "#fb4934",
-    info: "#83a598",
-    sidebar: "#1d2021",
-    sidebarActive: "#3c3836",
-    header: "#1d2021",
-  },
-});
-
 const NORD_THEME = defineTheme({
   id: "nord",
   name: "nord",
-  label: "nord",
-  description: "arctic, cool blue-grey. quiet and cold.",
+  label: "Nord",
+  description: "Arctic blue-grey, calm and cool.",
   tier: "supporter",
   isDark: true,
   colors: {
@@ -323,75 +193,16 @@ const NORD_THEME = defineTheme({
   },
 });
 
-const KANAGAWA_THEME = defineTheme({
-  id: "kanagawa",
-  name: "kanagawa",
-  label: "kanagawa",
-  description: "ink-wash dark with wave-blue accents.",
-  tier: "supporter",
-  isDark: true,
-  colors: {
-    background: "#1f1f28",
-    surface: "#16161d",
-    surfaceAlt: "#2a2a37",
-    border: "rgba(220, 215, 186, 0.14)",
-    text: "#dcd7ba",
-    textSecondary: "#938f8a",
-    accent: "#7e9cd8",
-    accentHover: "#93a9e0",
-    success: "#98bb6c",
-    warning: "#e6c384",
-    error: "#c34043",
-    info: "#7fb4ca",
-    sidebar: "#16161d",
-    sidebarActive: "#2a2a37",
-    header: "#16161d",
-  },
-});
-
-const ONE_DARK_THEME = defineTheme({
-  id: "one-dark",
-  name: "one-dark",
-  label: "one dark",
-  description: "the classic atom one dark palette.",
-  tier: "supporter",
-  isDark: true,
-  colors: {
-    background: "#282c34",
-    surface: "#21252b",
-    surfaceAlt: "#333842",
-    border: "rgba(171, 178, 191, 0.16)",
-    text: "#abb2bf",
-    textSecondary: "#7f8796",
-    accent: "#61afef",
-    accentHover: "#7fc0f5",
-    success: "#98c379",
-    warning: "#e5c07b",
-    error: "#e06c75",
-    info: "#56b6c2",
-    sidebar: "#21252b",
-    sidebarActive: "#333842",
-    header: "#21252b",
-  },
-});
-
 export const FREE_THEMES: ThemeConfig[] = [
   CLASSIC_THEME,
   DARK_THEME,
-  OLED_THEME,
   LIGHT_THEME,
 ];
 
 export const SUPPORTER_THEMES: ThemeConfig[] = [
-  EVERFOREST_THEME,
   CATPPUCCIN_THEME,
   DRACULA_THEME,
-  TOKYO_NIGHT_THEME,
-  ROSE_PINE_THEME,
-  GRUVBOX_THEME,
   NORD_THEME,
-  KANAGAWA_THEME,
-  ONE_DARK_THEME,
 ];
 
 export const THEME_LIST: ThemeConfig[] = [...FREE_THEMES, ...SUPPORTER_THEMES];
@@ -402,8 +213,15 @@ const LEGACY_THEME_IDS: Record<string, string> = {
   halftone: "classic",
   classic: "classic",
   dark: "dark",
-  oled: "oled",
   light: "light",
+  // Retired palettes fall back gracefully instead of breaking saved choices.
+  oled: "dark",
+  everforest: "classic",
+  "tokyo-night": "classic",
+  "rose-pine": "classic",
+  gruvbox: "classic",
+  kanagawa: "classic",
+  "one-dark": "classic",
 };
 
 export function normalizeThemeId(value: unknown): string {
@@ -419,7 +237,7 @@ export function isThemeName(value: unknown): value is string {
 }
 
 export function getTheme(themeName?: string | null): ThemeConfig {
-  return THEME_MAP.get(normalizeThemeId(themeName)) ?? CLASSIC_THEME;
+  return THEME_MAP.get(normalizeThemeId(themeName)) ?? LIGHT_THEME;
 }
 
 export function getThemeById(themeId: string): ThemeConfig {
@@ -446,8 +264,12 @@ export const THEME_BOOT_SCRIPT = `(function(){try{var raw=localStorage.getItem($
   THEME_STORAGE_KEY,
 )});if(!raw){return}var id=String(raw).trim().toLowerCase();if(id==='halftone'){id='classic'}var known=${JSON.stringify(
   THEME_LIST.map((theme) => theme.id),
-)};if(known.indexOf(id)===-1){return}var supporter=${JSON.stringify(
+)};if(known.indexOf(id)===-1){id=${JSON.stringify(
+  DEFAULT_THEME_ID,
+)}}var supporter=${JSON.stringify(
   SUPPORTER_THEMES.map((theme) => theme.id),
 )};if(supporter.indexOf(id)!==-1&&localStorage.getItem(${JSON.stringify(
   SUPPORTER_STORAGE_KEY,
-)})!=='1'){id='classic'}var root=document.documentElement;root.setAttribute('data-theme',id);root.style.colorScheme=id==='light'?'light':'dark'}catch(e){}})();`;
+)})!=='1'){id=${JSON.stringify(
+  DEFAULT_THEME_ID,
+)}}var root=document.documentElement;root.setAttribute('data-theme',id);root.style.colorScheme=id==='${LIGHT_THEME.id}'?'light':'dark'}catch(e){}})();`;

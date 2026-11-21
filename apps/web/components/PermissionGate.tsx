@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import { ShieldOff } from 'lucide-react';
 import { api } from '@/lib/api';
 
@@ -68,11 +67,7 @@ export function PermissionGate({ permission, children }: PermissionGateProps) {
 
   if (!allowed) {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="flex flex-col items-center justify-center gap-4 py-16 text-center"
-      >
+      <div className="js-fade flex flex-col items-center justify-center gap-4 py-16 text-center">
         <div className="w-14 h-14 rounded-[var(--radius)] bg-[var(--error)]/10 flex items-center justify-center">
           <ShieldOff size={28} className="text-[var(--error)]" />
         </div>
@@ -82,7 +77,7 @@ export function PermissionGate({ permission, children }: PermissionGateProps) {
             Vous n&apos;avez pas les permissions nécessaires pour accéder à cette page.
           </p>
         </div>
-      </motion.div>
+      </div>
     );
   }
 

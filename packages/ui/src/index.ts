@@ -20,6 +20,7 @@ export { Modal } from './components/Modal';
 export { Toggle } from './components/Toggle';
 export { Table } from './components/Table';
 export { KPICard } from './components/KPICard';
+export { StatGrid } from './components/StatGrid';
 export { EmptyState } from './components/EmptyState';
 export { ErrorMessage } from './components/ErrorMessage';
 export { Snowflakes } from './components/Snowflakes';

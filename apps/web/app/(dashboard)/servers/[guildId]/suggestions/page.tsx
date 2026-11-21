@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   Lightbulb, ThumbsUp, ThumbsDown, Check, X,
   ChevronLeft, ChevronRight, MessageSquare, Send, Trash2,
@@ -160,14 +159,14 @@ export default function SuggestionsPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={() => load(page)} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Suggestions"
         description="Gérez les suggestions des membres."
@@ -276,6 +275,6 @@ export default function SuggestionsPage() {
           </div>
         )}
       </Modal>
-    </motion.div>
+    </div>
   );
 }

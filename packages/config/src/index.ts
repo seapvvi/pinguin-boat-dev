@@ -28,7 +28,34 @@ function findEnvFile(): string | undefined {
 let envFile = findEnvFile();
 let envStamp = envFile ? statSync(envFile).mtimeMs : undefined;
 
-if (envFile) dotenv.config({ path: envFile });
+/**
+ * Keys whose current value comes from the .env file rather than from the real
+ * process environment.
+ *
+ * dotenv never overrides a variable that already exists, so the only way to
+ * tell the two apart is to snapshot process.env before the load. Only these
+ * keys may be refreshed later: a value exported by systemd, PM2 or docker
+ * keeps its priority over the file.
+ */
+const envOwnedKeys = new Set<string>();
+
+/**
+ * Keys the .env file always wins over the process environment.
+ *
+ * The owner password is typed by hand in the owner panel: a stale copy
+ * injected by systemd, PM2 or docker silently shadowed the value written in
+ * the file, and the owner was told their password was wrong. The file is the
+ * source of truth for this one credential.
+ */
+const FILE_OWNED_KEYS = new Set(["OWNER_PASSWORD"]);
+
+if (envFile) {
+  const before = new Set(Object.keys(process.env));
+  dotenv.config({ path: envFile });
+  for (const key of Object.keys(process.env)) {
+    if (!before.has(key)) envOwnedKeys.add(key);
+  }
+}
 
 /**
  * Reload .env when it changed after this module first read it, and only when a
@@ -56,6 +83,7 @@ function reloadEnvIfStale(): boolean {
   )) {
     if (!process.env[key]) {
       process.env[key] = value;
+      envOwnedKeys.add(key);
       replaced = true;
     }
   }
@@ -254,6 +282,9 @@ function validateSecrets(env: EnvConfig): void {
 
 let config: EnvConfig | null = null;
 
+/** Set once the .env file has been applied at least once. */
+let fileApplied = false;
+
 export function loadConfig(): EnvConfig {
   if (config) return config;
 
@@ -286,6 +317,55 @@ export function getConfig(): EnvConfig {
     return loadConfig();
   }
   return config;
+}
+
+/**
+ * Re-read the .env file and apply the values it owns. Returns true when the
+ * effective configuration changed.
+ *
+ * The config is otherwise cached for the lifetime of the process, so editing a
+ * value in .env (OWNER_PASSWORD in particular) had no effect until the service
+ * was restarted. Keys that come from the real environment are never touched:
+ * a variable exported by systemd, PM2 or docker keeps priority over the file
+ * — except the ones listed in FILE_OWNED_KEYS.
+ */
+export function refreshConfigFromEnv(): boolean {
+  const file = findEnvFile();
+  if (!file) return false;
+
+  let stamp: number;
+  try {
+    stamp = statSync(file).mtimeMs;
+  } catch {
+    return false;
+  }
+
+  const fileChanged = stamp !== envStamp;
+  // The file-owned keys are applied on every call: they must win over a stale
+  // copy injected in the environment, even when the file itself did not change.
+  if (!fileChanged && fileApplied) return false;
+
+  envStamp = stamp;
+  envFile = file;
+  fileApplied = true;
+
+  let updated = false;
+  for (const [key, value] of Object.entries(
+    dotenv.parse(readFileSync(file)),
+  )) {
+    if (!envOwnedKeys.has(key) && !FILE_OWNED_KEYS.has(key)) continue;
+    // An empty value never overrides anything: it means "not set here".
+    if (!value) continue;
+    if (process.env[key] === value) continue;
+    process.env[key] = value;
+    updated = true;
+  }
+
+  if (updated) {
+    // Force the next getConfig() to re-validate against the new values.
+    config = null;
+  }
+  return updated;
 }
 
 export { envSchema };

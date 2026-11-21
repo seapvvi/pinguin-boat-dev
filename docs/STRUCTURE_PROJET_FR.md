@@ -138,7 +138,7 @@ pinguin-boat/
 │   │       ├── enums.ts        # Énumérations (ThemeName, PremiumPlanTier, etc.)
 │   │       ├── types.ts        # Interfaces partagées (GuildConfig, User, etc.)
 │   │       ├── dto.ts          # DTOs pour les réponses API
-│   │       ├── themes.ts       # Configuration des 10 thèmes
+│   │       ├── themes.ts       # Configuration des 6 thèmes
 │   │       └── permissions.ts  # Bitfield de permissions
 │   │
 │   └── ui/                     # Design system

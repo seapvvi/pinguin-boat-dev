@@ -1,20 +1,52 @@
 ﻿import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BellOff, Blocks, ScrollText } from "lucide-react";
 import LandingClient from "./landing-client";
+import { DashboardVisual } from "@/components/landing/DashboardVisual";
 import { MODULES, FEATURES } from "@/lib/landing-data";
 import "./page.css";
 
 export const metadata: Metadata = {
-  title: "pinguin boat — a discord bot, and a dashboard for it",
+  title: "pinguin boat — le bot Discord qui se fait oublier",
   description:
-    "moderation, music, economy, levels, tickets, giveaways. one integration, configured from the web. no accounts, no cookie banner, no newsletter.",
+    "19 modules, un dashboard et aucune commande à mémoriser. Modération, musique, niveaux, tickets et giveaways, configurés depuis le web. Gratuit pendant l'alpha.",
 };
 
-const PLATE_NAV = [
-  { glyph: "模", href: "#modules", label: "modules" },
-  { glyph: "法", href: "#deploy", label: "deploy" },
-  { glyph: "問", href: "#notes", label: "notes" },
+const FEATURE_ICONS = {
+  blocks: Blocks,
+  scroll: ScrollText,
+  bell: BellOff,
+};
+
+const PRODUCT_POINTS = [
+  {
+    title: "Vue d'ensemble",
+    desc: "Les chiffres du serveur en un coup d'œil.",
+  },
+  {
+    title: "Modules",
+    desc: "Un interrupteur et des réglages par module.",
+  },
+  {
+    title: "Audit",
+    desc: "Chaque action, avec son auteur et sa date.",
+  },
+];
+
+const FAQ = [
+  {
+    q: "C'est gratuit ?",
+    a: "Oui. Tous les modules sont disponibles pendant l'alpha.",
+  },
+  {
+    q: "Il faut un compte ?",
+    a: "Non. Votre compte Discord suffit.",
+  },
+  {
+    q: "Et mes données ?",
+    a: "Aucun cookie publicitaire, aucune analytics.",
+  },
 ];
 
 export default function LandingPage() {
@@ -24,8 +56,9 @@ export default function LandingPage() {
     name: "pinguin boat",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Discord",
+    inLanguage: "fr",
     description:
-      "A Discord bot and dashboard: moderation, music, economy, levels, tickets, giveaways and more, configured from the web.",
+      "Un bot Discord et un dashboard : 19 modules configurables depuis le web, sans commande à mémoriser.",
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
   };
 
@@ -36,300 +69,159 @@ export default function LandingPage() {
         // Static, developer-authored payload — no user input is interpolated.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <a className="skip-link" href="#main">
-        skip to content
-      </a>
-
       <LandingClient />
 
-      <section className="folio" id="modules">
-        <span className="watermark" aria-hidden="true">
-          <span>模</span>
-        </span>
+      <section className="folio">
         <div className="shell">
           <header className="sec-head js-fade">
-            <span className="sec-head__label">
-              <span className="sec-head__folio">03</span>
-              <span className="sec-head__flag">index — modules</span>
-            </span>
+            <span className="sec-head__mark" aria-hidden="true">三</span>
+            <h2 className="section-title">Trois raisons de l&apos;utiliser.</h2>
+          </header>
+
+          <div className="folio-cards js-fade">
+            {FEATURES.map((f, i) => {
+              const Icon = FEATURE_ICONS[f.icon];
+              return (
+                <article className="folio-card" key={f.title}>
+                  <span className="folio-card__mark" aria-hidden="true">
+                    {["管", "記", "静"][i]}
+                  </span>
+                  <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
+                  <h3 className="card-title">{f.title}</h3>
+                  <p className="note">{f.desc}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="folio" id="modules">
+        <div className="shell">
+          <header className="sec-head js-fade">
+            <span className="sec-head__mark" aria-hidden="true">模</span>
             <h2 className="section-title">
-              nineteen modules, each one switchable
+              19 modules. Un interrupteur chacun.
             </h2>
             <p className="sec-head__note">
-              turn a module on or off per server, then set its channel, role and
-              message from the same dashboard. nothing is hidden behind a
-              command you have to look up.
+              Activez seulement ce dont votre serveur a besoin.
             </p>
           </header>
 
-          <div className="rows js-fade">
+          <div className="modules-grid reveal-stagger">
             {MODULES.map((m, i) => (
-              <div
-                className="rows__row"
-                key={m.name}
-                style={{ "--i": Math.min(i, 8) } as CSSProperties}
-              >
-                <span className="num">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <div className="rows__title">{m.name}</div>
-                  <div className="rows__desc">{m.desc}</div>
-                </div>
-                <span className="tag">{m.tag}</span>
-              </div>
-            ))}
-          </div>
-
-          <div
-            className="folio-cards js-fade"
-            style={{ marginTop: "clamp(1.4rem, 3vw, 2.2rem)" }}
-          >
-            {FEATURES.map((f, i) => (
               <article
-                className="folio-card"
-                key={f.glyph}
-                style={{ "--i": Math.min(i, 8) } as CSSProperties}
+                className="module-card"
+                key={m.name}
+                style={{ "--i": Math.min(i, 12) } as CSSProperties}
               >
-                <span className="folio-card__glyph cjk" aria-hidden="true">
-                  {f.glyph}
+                <span className="module-card__mark" aria-hidden="true">
+                  {{ modération: "警", communauté: "社", configuration: "設", divertissement: "遊" }[m.category]}
                 </span>
-                <h3 className="card-title">{f.title}</h3>
-                <p className="note" style={{ marginTop: "0.4rem" }}>
-                  {f.desc}
-                </p>
+                <span className="module-card__cat">{m.category}</span>
+                <h3 className="module-card__name">{m.name}</h3>
+                <p className="module-card__desc">{m.desc}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="folio" id="deploy">
-        <span className="watermark" aria-hidden="true">
-          <span>法</span>
-        </span>
+      <section className="folio" id="produit">
         <div className="shell">
           <header className="sec-head js-fade">
-            <span className="sec-head__label">
-              <span className="sec-head__folio">04</span>
-              <span className="sec-head__flag">method — deploy</span>
-            </span>
-            <h2 className="section-title">add it, pick a server, done</h2>
+            <span className="sec-head__mark" aria-hidden="true">見</span>
+            <h2 className="section-title">Tout votre serveur, sur un écran.</h2>
             <p className="sec-head__note">
-              the bot reads its own configuration from the api. the dashboard
-              writes it, the bot picks it up. no restart, no yaml, no
-              copy-paste.
+              Une seule interface pour configurer, vérifier et corriger.
             </p>
           </header>
 
-          <div className="content-grid content-grid--left js-fade">
-            <aside className="content-grid__plate">
-              <figure className="plate" style={{ margin: 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/plates/cluster.svg"
-                  alt="halftone plate: a globular star cluster, hundreds of stars packed to one core"
-                  width={780}
-                  height={780}
-                  loading="lazy"
-                />
-                <figcaption>
-                  <span>fig. 04</span>
-                  <span>cluster · 群</span>
-                </figcaption>
-              </figure>
-              <div
-                className="status-band"
-                style={{
-                  flexDirection: "column",
-                  alignItems: "flex-start",
-                  gap: "0.3rem",
-                }}
-              >
-                <span className="label">status</span>
-                <span className="status-band__statement">
-                  alpha — no billing
-                </span>
-                <span className="note">
-                  every module is free while the bot is in alpha.
-                </span>
-              </div>
-            </aside>
-
-            <div className="content-grid__body">
-              <div
-                className="prose"
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "1rem",
-                }}
-              >
-                <p>
-                  connect discord, choose a server from the list you already
-                  moderate, and the dashboard opens on that server&rsquo;s
-                  overview. modules are listed down the left with a switch
-                  beside each one. the first thing you see is a count, not a
-                  chart.
-                </p>
-                <p>
-                  changes are written to the database as you make them. the bot
-                  reads the record on the next event, so a toggle takes effect
-                  immediately. if the api is unreachable the dashboard says so
-                  instead of pretending the save worked.
-                </p>
-              </div>
-
-              <ol className="rows" style={{ marginTop: "1.6rem", padding: 0 }}>
-                {[
-                  {
-                    t: "connect",
-                    d: "discord login, no separate account, no password stored here.",
-                  },
-                  {
-                    t: "choose a server",
-                    d: "only servers where you hold manage-guild are listed.",
-                  },
-                  {
-                    t: "toggle modules",
-                    d: "one switch per module, with its own settings panel.",
-                  },
-                  {
-                    t: "read the logs",
-                    d: "every action is written to the audit trail with an actor.",
-                  },
-                ].map((s, i) => (
-                  <li
-                    className="rows__row"
-                    key={s.t}
-                    style={
-                      {
-                        listStyle: "none",
-                        "--i": Math.min(i, 8),
-                      } as CSSProperties
-                    }
-                  >
-                    <span className="num">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div>
-                      <div className="rows__title">{s.t}</div>
-                      <div className="rows__desc">{s.d}</div>
-                    </div>
-                    <span className="tag">{i === 3 ? "log" : "step"}</span>
-                  </li>
-                ))}
-              </ol>
+          <div className="product__grid js-fade">
+            <div className="product__shot">
+              <DashboardVisual />
             </div>
+            <ul className="product__points">
+              {PRODUCT_POINTS.map((p, i) => (
+                <li key={p.title}>
+                  <span className="product__point-mark" aria-hidden="true">
+                    {["見", "管", "記"][i]}
+                  </span>
+                  <h3 className="card-title">{p.title}</h3>
+                  <p className="note">{p.desc}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      <section className="folio" id="notes">
-        <span className="watermark" aria-hidden="true">
-          <span>問</span>
-        </span>
+      <section className="folio" id="faq">
         <div className="shell">
           <header className="sec-head js-fade">
-            <span className="sec-head__label">
-              <span className="sec-head__folio">05</span>
-              <span className="sec-head__flag">marginalia — notes</span>
-            </span>
-            <h2 className="section-title">questions that come up</h2>
-            <p className="sec-head__note">
-              short answers. if something is missing, ask in the discord.
-            </p>
+            <span className="sec-head__mark" aria-hidden="true">問</span>
+            <h2 className="section-title">Questions fréquentes.</h2>
           </header>
 
           <div className="faq js-fade">
-            {[
-              {
-                q: "does it need a premium subscription?",
-                a: "no. every module is available on every server. premium exists later for rate limits and storage, not for features.",
-              },
-              {
-                q: "what happens if the bot is offline?",
-                a: "the dashboard keeps working and shows the last known state. commands are unavailable until the bot reconnects.",
-              },
-              {
-                q: "is there a cookie banner?",
-                a: "no. this site sets no cookies and runs no analytics. the server writes ordinary access logs, nothing else.",
-              },
-              {
-                q: "can i run it myself?",
-                a: "yes. the bot and the dashboard are in one repository. the database schema is shared through the workspace package.",
-              },
-              {
-                q: "where do i report a bug?",
-                a: "in the discord support server, or as an issue in the repository. both go to the same place.",
-              },
-            ].map((row, i) => (
+            {FAQ.map((row) => (
               <details className="faq__row" key={row.q}>
-                <summary>
-                  <span>
-                    <span className="num" style={{ marginRight: "0.7rem" }}>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    {row.q}
-                  </span>
-                </summary>
+                <summary>{row.q}</summary>
                 <p className="faq__answer">{row.a}</p>
               </details>
             ))}
           </div>
-
-          <div
-            className="status-band js-fade"
-            style={{ marginTop: "clamp(1.4rem, 3vw, 2.2rem)" }}
-          >
-            <span className="status-band__key cjk" aria-hidden="true">
-              社
-            </span>
-            <span className="label">community</span>
-            <span className="status-band__statement">
-              one discord, open to anyone
-            </span>
-            <span className="note">
-              support, bug reports, and feature requests go there.
-            </span>
-            <a
-              className="link-arrow"
-              href="https://discord.gg/EJHhcYkXMQ"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              join the discord
-            </a>
-          </div>
         </div>
       </section>
 
-      <nav
-        className="folio"
-        aria-label="plate index"
-        style={{ paddingBlock: "1.4rem" }}
-      >
-        <div
-          className="shell"
-          style={{ display: "flex", flexWrap: "wrap", gap: "0.8rem 1.6rem" }}
-        >
-          {PLATE_NAV.map((n) => (
-            <Link
-              key={n.href}
-              href={n.href}
-              className="nav__link"
-              style={{ display: "inline-flex", gap: "0.45rem" }}
-            >
-              <span
-                className="cjk"
-                aria-hidden="true"
-                style={{ fontSize: "0.95rem" }}
-              >
-                {n.glyph}
-              </span>
-              {n.label}
-            </Link>
-          ))}
+      <section className="folio cta-final">
+        <div className="shell cta-final__inner js-fade">
+          <span className="cta-final__mark" aria-hidden="true">入</span>
+          <h2 className="section-title">Commencez avec un serveur.</h2>
+          <p className="note">Gratuit pendant l&apos;alpha. Aucune carte bancaire.</p>
+          <Link
+            href="/auth/login"
+            className="btn btn--solid"
+            prefetch={false}
+          >
+            Ouvrir le dashboard
+          </Link>
         </div>
-      </nav>
+      </section>
+
+      <footer className="footer">
+        <div className="shell">
+          <div className="footer__inner">
+            <div className="footer__col">
+              <span className="brand__name">
+                <span className="glyph glyph--mark" aria-hidden="true">企</span>{" "}
+                pinguin boat
+              </span>
+              <span className="caption">Gratuit pendant l&apos;alpha.</span>
+            </div>
+
+            <div className="footer__col">
+              <span className="label">Pages</span>
+              <a className="footer__link" href="#modules">Modules</a>
+              <a className="footer__link" href="#produit">Produit</a>
+              <a className="footer__link" href="#faq">FAQ</a>
+            </div>
+
+            <div className="footer__col">
+              <span className="label">Liens</span>
+              <a className="footer__link" href="https://discord.gg/EJHhcYkXMQ" target="_blank" rel="noopener noreferrer">Discord</a>
+              <a className="footer__link" href="https://github.com/seapvvi/pinguin-boat" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a className="footer__link" href="https://docs.pinguin.ovh" target="_blank" rel="noopener noreferrer">Docs</a>
+            </div>
+          </div>
+
+          <div className="footer__base">
+            <span className="caption">
+              <span className="footer__mark" aria-hidden="true">印</span> © 2026 pinguin boat
+            </span>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

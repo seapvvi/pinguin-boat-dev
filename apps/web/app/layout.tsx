@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Space_Mono } from "next/font/google";
+import { Fraunces, Inter, Space_Mono } from "next/font/google";
 import { THEME_BOOT_SCRIPT } from "@pinguin/shared/themes";
 import "../styles/globals.css";
 import { Providers } from "./providers";
@@ -12,6 +12,12 @@ const fraunces = Fraunces({
   axes: ["opsz", "SOFT", "WONK"],
 });
 
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
 const spaceMono = Space_Mono({
   subsets: ["latin"],
   display: "swap",
@@ -20,9 +26,9 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "pinguin boat — moderation, music, economy, tickets",
+  title: "pinguin boat — the bot you forget about",
   description:
-    "a discord bot and a dashboard. moderation, music, economy, levels, tickets, giveaways. one integration, configured from the web.",
+    "Nineteen modules, one dashboard, no commands to memorize. Moderation, music, levels, tickets and giveaways, configured from the web.",
   icons: {
     icon: "/logo.svg",
   },
@@ -36,8 +42,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${spaceMono.variable}`}
-      data-theme="classic"
+      className={`${fraunces.variable} ${inter.variable} ${spaceMono.variable}`}
+      data-theme="light"
       suppressHydrationWarning
     >
       <body>

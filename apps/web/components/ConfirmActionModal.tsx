@@ -54,7 +54,7 @@ export default function ConfirmActionModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 8 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          onClick={(e) => e.stopPropagation()}
+          onClick={(e: React.MouseEvent) => e.stopPropagation()}
           className="relative w-full max-w-sm mx-4 rounded-[var(--radius)]
                      bg-[var(--bg-surface)] border border-[var(--border-color)]
                      p-6 shadow-xl"

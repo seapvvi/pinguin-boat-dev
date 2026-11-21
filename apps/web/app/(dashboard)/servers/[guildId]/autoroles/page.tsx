@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import {
   Users, TrendingUp, Plus, X, Shield, Hash
 } from 'lucide-react';
@@ -114,16 +113,16 @@ export default function AutorolesPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   if (!local) return null;
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Auto-rôles"
         description="Gérez les rôles automatiques."
@@ -251,6 +250,6 @@ export default function AutorolesPage() {
           </div>
         </div>
       </Modal>
-    </motion.div>
+    </div>
   );
 }

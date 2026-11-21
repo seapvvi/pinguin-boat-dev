@@ -1,0 +1,915 @@
+DIRECTION ARTISTIQUE — PINGUIN BOAT
+Version 1.1 — novembre 2026
+Périmètre : landing, dashboard, auth/setup, docs, états système
+Langue du produit : anglais (en) — ce brief interne reste en français
+Références : matin.dev, iamliu.com, kayiseisagu.com
+
+
+================================================================================
+0. L'INTENTION
+================================================================================
+
+Nom de la direction : « PAPER & INK »
+
+Trois idées. Deux contraintes non négociables.
+
+  1. LE PAPIER AVANT L'ÉCRAN.
+     Un fond crème chaud, un grain à peine perceptible, des filets fins.
+     L'interface doit ressembler à une belle page imprimée, pas à un SaaS.
+
+  2. L'ENCRE COMME SEUL ACCENT.
+     Aucune couleur décorative. Le contraste, la taille et le vide font le
+     travail. Le noir est chaud, jamais pur. Le blanc est mat, jamais clinique.
+
+  3. LE MOUVEMENT COMME PONCTUATION.
+     Presque tout est immobile. Puis un marquee traverse, un filet se dessine,
+     une flèche glisse de 3 px. L'animation souligne, elle ne décore pas.
+
+Ces deux contraintes valent sur tout le produit :
+
+  4. TOUT EST EN ANGLAIS.
+     Chaque mot visible par l'utilisateur est en anglais : navigation, titres,
+     boutons, erreurs, états vides, emails, métadonnées, page 404.
+     Aucun français résiduel dans le produit. Ce document reste en français :
+     c'est un brief interne, pas une copie du site.
+
+  5. DES GLYPHES CHINOIS, SUR CHAQUE PAGE.
+     De vrais caractères chinois, utilisés en sceaux. Ils font partie de
+     l'identité au même titre que la typographie, ce ne sont pas des
+     ornements optionnels. Le jeu de glyphes et le mapping sont en section 4.2.
+
+Ce que l'on retient des trois références :
+
+  - matin.dev      → le geste typographique radical, le marquee, le ton
+                     manifeste, le noir et blanc assumé.
+  - iamliu.com     → la tenue de portfolio : grandes planches, respiration,
+                     présentation du travail comme une galerie.
+  - kayiseisagu.com → la chaleur du papier, la serif éditoriale, les détails
+                     de survol qui récompensent l'attention.
+
+La règle d'arbitrage, en cas de doute :
+  « Est-ce que ça pourrait être imprimé sur un beau papier ?
+   Si non, on enlève. »
+
+
+================================================================================
+1. PALETTE
+================================================================================
+
+1.1 Fond et encre
+--------------------------------------------------------------------------------
+Rôle             Hex         Usage
+---------------- ----------- ----------------------------------------------------
+paper            #F7F4EC     Fond principal. Crème chaud, jamais jaune.
+paper-deep       #F1ECE0     Zones alternées, sidebar, footer, blocs de code.
+paper-matte      #FBFAF6     Surfaces surélevées : cartes, modales, popovers.
+ink              #17150F     Texte courant, boutons primaires, filets forts.
+ink-strong       #0C0B08     Titres, hover des boutons, sélection.
+ink-dim          #6B655A     Texte secondaire (5,3:1 sur paper).
+ink-muted        #746D60     Légendes, placeholders (4,7:1 sur paper).
+
+Interdits : #FFFFFF pur en fond de page, #000000 pur, tout gris bleuté.
+Le blanc mat (#FBFAF6) et le noir chaud (#17150F) sont les deux pôles.
+
+1.2 Filets
+--------------------------------------------------------------------------------
+--line         rgba(23, 21, 15, 0.14)   filet standard, séparateurs de cartes
+--line-soft    rgba(23, 21, 15, 0.08)   filet interne, lignes de tableau
+--line-strong  rgba(23, 21, 15, 0.24)   bord de bouton secondaire, focus
+
+Un filet fait toujours 1 px. Jamais 2 px, sauf le trait de marque en haut de
+la barre de navigation (2 px, encre pleine) qui est la signature du site.
+
+1.3 Accent : monochrome
+--------------------------------------------------------------------------------
+--accent        = --ink
+--accent-hover  = --ink-strong
+--accent-soft   = rgba(23, 21, 15, 0.06)
+
+Conséquences à appliquer partout :
+  - plus aucune braise #A04F1E, plus aucun orange #E08A4C ;
+  - les liens ne changent pas de couleur au survol : ils se soulignent ;
+  - les boutons primaires sont encre sur papier, pas colorés ;
+  - les graphiques sont encre, déclinée en opacités et en pointillés.
+
+1.4 Sémantique (exception strictement fonctionnelle)
+--------------------------------------------------------------------------------
+Ces quatre couleurs n'existent que pour les statuts, les erreurs et les
+graphiques de santé. Jamais en décoration, jamais en aplat plein.
+
+ok       #2E5B45    texte/icône ; fond ok-soft    rgba(46, 91, 69, 0.08)
+warn     #7A5A16    texte/icône ; fond warn-soft  rgba(122, 90, 22, 0.09)
+danger   #8A3A2C    texte/icône ; fond danger-soft rgba(138, 58, 44, 0.08)
+info     #3C4B5A    texte/icône ; fond info-soft  rgba(60, 75, 90, 0.08)
+
+Règle : un statut = un point de 6 px + un libellé. La couleur ne porte jamais
+l'information seule.
+
+1.5 Sélection et focus
+--------------------------------------------------------------------------------
+Sélection   : fond #17150F, texte #F7F4EC.
+Focus       : outline 2 px solid var(--ink), offset 2 px, radius 1 px.
+              Jamais de halo, jamais de box-shadow coloré.
+
+
+================================================================================
+2. TYPOGRAPHIE
+================================================================================
+
+2.1 Quatre rôles, quatre fontes
+--------------------------------------------------------------------------------
+Fraunces (variable)   Display et titres. Voix éditoriale, chaleur, caractère.
+Inter                 Texte, interface, formulaires, tableaux.
+Space Mono            Métadonnées, chiffres, labels, index, légendes.
+Chinois (sceaux)      Noto Serif CJK SC, Songti SC, SimSun — ou un
+                      sous-ensemble woff2 auto-hébergé limité aux glyphes.
+
+Chargement : next/font, sous-ensemble latin, display: swap.
+Fraunces : poids 300–600, axe opsz 9–144, SOFT 0, WONK 0.
+Chinois : ne jamais charger la fonte CJK complète (plusieurs mégaoctets).
+Sous-ensemble des 9 glyphes de la section 4.2, ou pile système
+Songti SC / STSong / SimSun / Noto Serif CJK SC.
+
+2.2 Échelle
+--------------------------------------------------------------------------------
+Rôle        Taille                              Interligne  Interlettre
+----------- ----------------------------------- ----------- -------------
+display     clamp(3.25rem, 9vw, 8rem)           0.92        -0.045em
+h2          clamp(2rem, 4.2vw, 3.75rem)         1.02        -0.030em
+h3          clamp(1.25rem, 1.8vw, 1.5rem)       1.25        -0.015em
+lead        clamp(1.0625rem, 1.4vw, 1.25rem)    1.60         0
+body        1rem                                1.65         0
+small       0.875rem                            1.50         0
+micro       0.6875rem                           1.40        +0.08em
+
+Le display est toujours en Fraunces 500–600. Le h2 en Fraunces 500.
+Les micro-labels sont en Space Mono, en minuscules (signature de la marque).
+
+2.3 Règles de composition
+--------------------------------------------------------------------------------
+  - Un seul mot en italique Fraunces par page, maximum. Il porte l'émotion :
+    « the bot you *forget about* ».
+  - Largeur de lecture : 62ch pour le corps, 44ch pour le lead,
+    12–14ch pour un titre hero, 18–20ch pour un titre de section.
+  - Les chiffres de statistiques sont en Space Mono, tabular-nums.
+  - Les index de section (01, 02, 03) sont en Space Mono, jamais en serif.
+  - Pas de texte en capitales, sauf les glyphes chinois et les sigles (FAQ).
+  - Pas de texte justifié. Pas de veuves décoratives. Pas de letter-spacing
+    positif sur le display.
+
+2.4 Ce qui change dans le code existant
+--------------------------------------------------------------------------------
+  - .hero__title : passer de 600 à 500, letter-spacing -0.045em,
+    max-width 12ch, font-variation-settings "opsz" 144.
+  - .section-title : Fraunces 500, -0.03em, 1.02.
+  - .brand__name : passer en Fraunces 600, 1.05rem, -0.02em.
+  - Tous les labels mono : minuscules, 0.08em, couleur ink-dim.
+  - Supprimer les usages de --font-sans pour les titres de cartes :
+    les titres de cartes passent en Fraunces 1.25rem.
+
+
+================================================================================
+3. GRILLE, ESPACE, FORME
+================================================================================
+
+3.1 Grille
+--------------------------------------------------------------------------------
+  - Largeur de contenu : 1240 px maximum.
+  - Gouttière : clamp(1.25rem, 4vw, 3rem).
+  - 12 colonnes, gouttière interne 24 px.
+  - Rythme vertical : multiple de 8 px.
+  - Sections : padding-block clamp(4.5rem, 9vw, 8.5rem).
+  - Rupture de rythme : un filet 1 px pleine largeur entre deux sections,
+    jamais un fond gris.
+
+Points de rupture : 560 / 860 / 1080 / 1280.
+Mobile : tout passe en une colonne à 860 px ; les grilles de 3 ou 4 cartes
+deviennent 2 colonnes à 860 px, 1 colonne à 560 px.
+
+3.2 Forme
+--------------------------------------------------------------------------------
+  - Rayon : 2 px (boutons, champs, badges), 4 px (cartes, planches, modales).
+  - Aucun rayon supérieur à 6 px. Fini les 12 px et les pilules.
+  - Ombres : une seule ombre autorisée, pour les planches et les modales :
+      0 32px 64px -32px rgba(23, 21, 15, 0.22)
+    Les cartes ordinaires n'ont pas d'ombre : un filet suffit.
+  - Bordures : 1 px, jamais de bordure colorée décorative.
+  - Pas de dégradés, pas de glassmorphism, pas de backdrop-filter flouté.
+    Une barre sticky est opaque (paper), pas translucide.
+
+3.3 Densité
+--------------------------------------------------------------------------------
+Landing : respiration large, beaucoup de vide, une idée par écran.
+Dashboard : densité moyenne, 20–24 px de padding dans les cartes,
+52 px de hauteur de ligne de tableau, 40 px de hauteur de champ.
+Le dashboard doit rester calme même rempli : c'est le vide qui hiérarchise.
+
+
+================================================================================
+4. TEXTURE, LUMIÈRE, ORNEMENTS
+================================================================================
+
+4.1 Grain de papier
+--------------------------------------------------------------------------------
+Un seul grain, global, fixe, très discret : opacité 0.035, multiply,
+tuile SVG feTurbulence de 160 px, pointer-events: none, aria-hidden.
+Il couvre tout le produit, y compris les modales.
+Il ne doit jamais scintiller au scroll : position fixed, une seule couche.
+
+4.2 Glyphes chinois (obligatoires)
+--------------------------------------------------------------------------------
+Le site porte de vrais caractères chinois, en sceaux. Chaque page doit en
+comporter au moins un. Ce ne sont ni des emojis, ni des pseudo-glyphes, ni
+des caractères japonais choisis au hasard.
+
+Jeu de glyphes — un par section, mapping fixe :
+
+  三  sān    trois            → section « three reasons »
+  模  mó     module           → section modules
+  見  jiàn   voir             → section produit / overview
+  問  wèn    demander         → FAQ
+  入  rù     entrer           → CTA final
+  印  yìn    sceau, imprimer  → footer, signature
+  舟  zhōu   bateau           → filigrane du hero
+  静  jìng   calme            → états vides, pages d'attente
+
+Marque : 企 (qǐ), premier caractère de 企鹅 (« pingouin »), utilisé dans
+le header et comme sceau de la marque.
+
+Le mapping reprend les sceaux déjà présents dans la landing (三, 模, 見,
+問, 入, 印) : c'est une continuité, pas un remplacement.
+
+Règles :
+  - vrais caractères Unicode, jamais de glyphe inventé ni d'emoji ;
+  - un seul sceau par section, taille 1.25–1.75rem, opacité 0.25–0.40 ;
+  - encre uniquement, jamais coloré, jamais animé ;
+  - aria-hidden="true" : décoratif et redondant avec le titre ;
+  - jamais derrière un texte lisible, jamais en fond de paragraphe ;
+  - sur les cartes, opacité 0.3 → 0.7 au survol ;
+  - le favicon est le sceau 企 (ou 印) en encre sur papier ;
+  - le footer associe 印 à la signature géante ;
+  - fonte : sous-ensemble des 9 glyphes, ou pile système CJK. Jamais la
+    fonte chinoise complète.
+
+4.3 Planches (images et captures)
+--------------------------------------------------------------------------------
+Toute capture produit est présentée comme une planche imprimée :
+  - cadre 1 px var(--line), rayon 4 px, fond paper-matte ;
+  - ombre unique de planche ;
+  - légende sous l'image, en Space Mono 11 px, avec un numéro :
+      « fig. 01 — overview »            à gauche
+      « pinguin boat / dashboard »      à droite
+  - marge interne 8 px entre le cadre et l'image (passe-partout) ;
+  - au survol : l'image scale(1.012) dans un conteneur overflow hidden,
+    le cadre passe à line-strong. Rien d'autre.
+
+4.4 Interdits visuels
+--------------------------------------------------------------------------------
+  - pas de blob, pas de mesh gradient, pas de lueur violette ;
+  - pas d'emoji dans l'interface ;
+  - pas d'illustration 3D, pas de personnage mascotte ;
+  - pas de motif géométrique en fond ;
+  - pas de photo stock ;
+  - pas de snowflakes ou de particules ambiantes par défaut.
+
+
+================================================================================
+5. MOUVEMENT
+================================================================================
+
+5.1 Vocabulaire
+--------------------------------------------------------------------------------
+Micro (survol, focus)     160 ms   cubic-bezier(0.4, 0, 0.2, 1)
+Interface (ouverture)     320 ms   cubic-bezier(0.2, 0.7, 0.2, 1)
+Révélation (section)      640 ms   cubic-bezier(0.2, 0.7, 0.2, 1)
+Marquee                   48 s     linear, boucle infinie
+
+Une seule courbe d'entrée, une seule courbe de sortie. Pas de rebond,
+pas d'élasticité, pas de spring visible.
+
+5.2 Révélations au scroll
+--------------------------------------------------------------------------------
+  - Opacité 0 → 1, translation Y 12 px → 0, sur 640 ms.
+  - Déclenchement une seule fois, à 15 % de visibilité.
+  - Décalage de 60 ms entre les enfants d'une même grille (max 4).
+  - Pas de parallaxe sur le texte. Parallaxe d'image plafonnée à 24 px.
+  - Aucun scroll-jacking, aucune section épinglée sur la landing.
+
+5.3 Marquee (signature)
+--------------------------------------------------------------------------------
+Un seul marquee sur la landing, placé entre le hero et les raisons.
+Contenu : « pinguin boat — the bot you forget about — 19 modules — »
+en Fraunces 1.5rem, séparateurs « · » ou « — » en ink-muted.
+Deux copies identiques, translation de -50 %, pause au survol et au focus,
+filets 1 px en haut et en bas. En reduced-motion : statique, centré.
+
+5.4 Micro-détails de survol
+--------------------------------------------------------------------------------
+  - Lien : soulignement 1 px qui se déploie de gauche à droite en 240 ms.
+    Le texte ne change pas de couleur.
+  - Bouton primaire : fond ink → ink-strong, flèche +3 px, translateY(1px)
+    à l'appui. Pas de scale.
+  - Carte : bordure line → line-strong, translateY(-2px), 240 ms.
+  - Planche : image scale(1.012), légende inchangée.
+  - Ligne de tableau : fond paper-matte, aucun changement de texte.
+  - Sceau : opacité 0.3 → 0.7.
+  - Curseur : natif. Pas de curseur personnalisé, pas de follower.
+
+5.5 Reduced motion
+--------------------------------------------------------------------------------
+prefers-reduced-motion: reduce →
+  - révélations désactivées (contenu visible immédiatement) ;
+  - marquee figé et centré ;
+  - transitions ramenées à 0.01 ms ;
+  - aucune parallaxe.
+À tester sur chaque composant, pas seulement sur la landing.
+
+
+================================================================================
+6. LANDING, SECTION PAR SECTION
+================================================================================
+
+6.1 Barre de navigation
+--------------------------------------------------------------------------------
+  - Sticky, fond paper opaque, trait de marque 2 px en haut, filet 1 px en bas.
+  - Hauteur 64 px desktop, 56 px mobile.
+  - Marque : glyphe 企 1.1rem + « pinguin boat » en Fraunces 600,
+    minuscules.
+  - Liens : Space Mono 12 px, minuscules, ink-dim, soulignement au survol.
+    Libellés : Modules, Product, FAQ.
+  - CTA : bouton primaire encre, 36 px de haut, 2 px de rayon,
+    libellé « Add to Discord ».
+  - Mobile : menu plein écran papier, liens en Fraunces 1.75rem,
+    un filet entre chaque ; le bouton fermer est un simple « × » typographique.
+
+6.2 Hero
+--------------------------------------------------------------------------------
+  - Grille 1.05fr / 1fr, alignée en haut, 96–144 px de padding haut.
+  - Eyebrow mono : « discord bot · dashboard · alpha ».
+  - H1 display, 2 à 3 lignes, un mot en italique, max 12ch.
+    Exemple : « The bot you *forget about*. »
+  - Lead 44ch, ink-dim, 1.25rem.
+    Exemple : « Nineteen modules, one dashboard, no commands to memorize. »
+  - Actions : primaire « Add to Discord » + secondaire texte
+    « See the modules → » avec soulignement au survol.
+  - Meta : 3 colonnes séparées par un filet haut, label mono 11 px,
+    valeur Space Mono 2rem, tabular. Libellés : servers, members, modules.
+    Skeleton pendant le chargement, tiret cadratin si l'API est indisponible.
+    Jamais de zéro inventé.
+  - Filigrane 舟 en haut à droite, opacité 0.06, derrière la planche.
+  - Droite : planche du dashboard, légende « fig. 01 — overview »,
+    inclinaison 0°.
+    Pas de rotation, pas de faux navigateur, pas d'effet 3D.
+
+6.3 Marquee
+--------------------------------------------------------------------------------
+  - Bande pleine largeur, 56–72 px de haut, filets haut et bas.
+  - Un seul par page. Il sépare le hero des raisons, il ne scande pas
+    chaque section.
+
+6.4 Trois raisons
+--------------------------------------------------------------------------------
+  - Pas de cartes flottantes : trois colonnes séparées par des filets
+    verticaux 1 px, fond paper.
+  - Titre de section : « Three reasons to use it. »
+  - Index 01/02/03 en Space Mono 11 px, ink-muted.
+  - Icône Lucide 18 px, stroke 1.5, encre.
+  - Titre Fraunces 1.5rem, description Inter 0.9375rem, ink-dim.
+  - Au survol : le glyphe s'éclaircit, le filet vertical reste fixe.
+    Pas d'ombre, pas de fond qui apparaît.
+
+6.5 Modules
+--------------------------------------------------------------------------------
+  - Titre de section + note, puis grille 4 colonnes (2 à 860, 1 à 560).
+  - Chaque module est une cellule sans fond, avec un filet haut 1 px :
+      catégorie (mono 10 px, ink-muted) — Moderation, Community,
+                 Configuration, Fun
+      nom (Inter 500, 0.9375rem, encre) — moderation, automod, tickets…
+      description (Inter 0.875rem, ink-dim) — en anglais, 3 à 6 mots
+  - Au survol : fond paper-matte, bordure haute line-strong, glyphe 0.7.
+  - Optionnel : filtre par catégorie en Space Mono, soulignement actif.
+    Le filtre ne doit pas provoquer de saut de mise en page.
+  - Aucune icône par module : 19 icônes différentes créeraient du bruit.
+
+6.6 Produit
+--------------------------------------------------------------------------------
+  - Titre de section : « Your whole server, on one screen. »
+  - Grille 1.5fr / 1fr, planche à gauche, liste à droite.
+  - La planche est le point focal : cadre, passe-partout, ombre douce.
+  - Liste : 3 points, chacun avec index mono, titre Fraunces 1.25rem,
+    description Inter 0.9375rem.
+  - Alternance de fond : cette section peut être en paper-deep, avec des
+    filets haut et bas. Une seule section teintée sur la landing.
+
+6.7 FAQ
+--------------------------------------------------------------------------------
+  - Titre de section : « Frequently asked questions. »
+  - Rangées pleine largeur, filet haut 1 px, padding 20 px 0.
+  - Question Fraunces 1.25rem, encre ; indicateur « + » typographique
+    qui pivote à 45° à l'ouverture, 240 ms.
+  - Réponse Inter 1rem, ink-dim, 68ch max, padding bas 20 px.
+  - Pas de fond, pas d'accordéon en carte, pas d'ombre.
+
+6.8 CTA final
+--------------------------------------------------------------------------------
+  - Bloc paper-deep pleine largeur, filet haut.
+  - Titre display 2 lignes, max 20ch, centré :
+    « Start with one server. »
+  - Un seul bouton primaire, 44 px de haut : « Add to Discord ».
+  - Glyphe 入 en filigrane à 6 % d'opacité derrière le titre, jamais devant.
+  - Pas de formulaire d'email ici : le CTA est Discord.
+
+6.9 Footer
+--------------------------------------------------------------------------------
+  - Fond paper-deep, filet haut.
+  - 3 colonnes : marque + phrase courte, navigation, liens externes.
+    Phrase : « The Discord bot that stays out of the way. »
+  - Micro-liens en Space Mono 11 px, ink-dim, soulignement au survol.
+  - Signature : « pinguin boat » en Fraunces, clamp(3rem, 12vw, 9rem),
+    couleur ink à 7 % d'opacité, coupée en bas du footer (overflow hidden).
+    C'est la dernière image de la page, elle doit rester calme.
+  - Bas de footer : © 2026, glyphe 印, mention « made by hand ».
+
+
+================================================================================
+7. DASHBOARD ET RESTE DU PRODUIT
+================================================================================
+
+7.1 Coque
+--------------------------------------------------------------------------------
+  - Sidebar 240 px, paper-deep, filet droit 1 px, sticky.
+  - Topbar 56 px, paper, filet bas 1 px, opaque.
+  - Contenu : max 1200 px, padding clamp(1.25rem, 3vw, 2.5rem).
+  - Fond général paper ; les cartes sont paper-matte avec filet.
+  - Aucun fond gris bleuté, aucun panneau translucide.
+
+7.2 Navigation
+--------------------------------------------------------------------------------
+  - Item : 36 px de haut, rayon 2 px, Inter 13 px, icône 16 px stroke 1.5.
+    Libellés : Overview, Modules, Audit log, Settings.
+  - Repos : ink-dim. Survol : fond rgba(23,21,15,0.04), texte ink.
+  - Actif : texte ink, fond paper-matte, barre verticale 2 px à gauche.
+  - Groupe : label mono 10 px, minuscules, ink-muted, 16 px de marge haute.
+  - Badge de compteur : mono 10 px, filet 1 px, pas de pastille colorée.
+
+7.3 En-tête de page
+--------------------------------------------------------------------------------
+  - Eyebrow mono 11 px, puis h1 Fraunces clamp(1.75rem, 3vw, 2.5rem),
+    puis une phrase Inter 0.9375rem ink-dim, 62ch max.
+    Exemple : eyebrow « server / overview », h1 « Overview »,
+    phrase « What is happening on your server right now. »
+  - Actions à droite, bouton primaire + secondaire, 36 px.
+  - Filet 1 px sous l'en-tête, 24 px de marge.
+
+7.4 KPI
+--------------------------------------------------------------------------------
+  - Carte paper-matte, filet 1 px, rayon 4 px, padding 20 px.
+  - Label mono 11 px, minuscules, ink-dim : servers, members,
+    messages / 24 h, open tickets.
+  - Valeur Space Mono clamp(1.75rem, 3vw, 2.25rem), tabular, ink.
+  - Delta mono 11 px : flèche + valeur, en ok ou danger, sans fond.
+  - Sparkline encre 1 px, aire à 6 %, pas de dégradé.
+  - Pas d'icône décorative, pas de fond coloré, pas de grosse ombre.
+
+7.5 Tableaux
+--------------------------------------------------------------------------------
+  - En-tête mono 10–11 px, minuscules, ink-muted, filet bas 1 px.
+  - Ligne 52 px, filet bas line-soft, pas de zébrure.
+  - Survol : paper-matte. Sélection : fond ink 4 %, barre gauche 2 px.
+  - Colonnes numériques alignées à droite, Space Mono tabular.
+  - Actions de ligne : icônes 16 px, visibles au survol et au focus
+    uniquement, toujours accessibles au clavier.
+
+7.6 Formulaires
+--------------------------------------------------------------------------------
+  - Label mono 11 px, minuscules, ink-dim, 6 px au-dessus du champ.
+    Exemples : module name, channel, role, timeout.
+  - Champ 40 px, fond paper-matte, filet 1 px, rayon 2 px, padding 12 px.
+  - Focus : outline 2 px ink, offset 1 px. Pas de glow.
+  - Placeholder ink-muted : « Search… », « #general ».
+  - Aide 12 px ink-dim. Erreur : texte danger, filet gauche 2 px danger,
+    message 12 px : « This channel is required. »
+  - Interrupteur : piste 36×20, encre quand actif, papier quand inactif.
+  - Select : même gabarit que l'input, chevron 14 px.
+  - Aucun champ à fond blanc pur.
+
+7.7 Boutons
+--------------------------------------------------------------------------------
+  Primaire    : fond ink, texte paper, 40 px, rayon 2 px, padding 0 18 px.
+                Hover ink-strong. Actif translateY(1px).
+                Libellés : Save, Add to Discord, Create module.
+  Secondaire  : fond transparent, filet line-strong, texte ink.
+                Hover fond ink 4 %.
+  Fantôme     : texte ink-dim, hover ink + fond ink 4 %.
+  Danger      : filet danger, texte danger, hover fond danger-soft.
+  Interdit    : opacité 0.45, cursor not-allowed, pas de changement de couleur.
+  Aucun bouton en dégradé, aucune ombre portée, aucun coin arrondi > 2 px.
+
+7.8 Badges et statuts
+--------------------------------------------------------------------------------
+  - Mono 10 px, minuscules, padding 3 px 7 px, rayon 2 px, filet 1 px.
+  - Statut = point 6 px + libellé. Fond teinté 8 % autorisé ici seulement.
+  - Pas de badge plein, pas de badge à 999 px, pas de badge clignotant.
+
+7.9 Modales et popovers
+--------------------------------------------------------------------------------
+  - Fond paper-matte, filet 1 px, rayon 4 px, ombre de planche.
+  - Largeur 480 px (confirmation) ou 640 px (formulaire).
+  - Overlay rgba(23,21,15,0.32), sans flou.
+  - Titre Fraunces 1.5rem, description Inter 0.9375rem ink-dim.
+  - Actions alignées à droite, secondaire puis primaire.
+  - Entrée : opacité + 8 px, 240 ms. Sortie plus rapide (160 ms).
+
+7.10 Toasts
+--------------------------------------------------------------------------------
+  - Paper-matte, filet 1 px, bord gauche 2 px sémantique, rayon 2 px.
+  - Titre mono 11 px, message Inter 0.875rem, un seul bouton texte.
+  - Empilement en bas à droite, 8 px d'écart, durée 5 s.
+
+7.11 Graphiques
+--------------------------------------------------------------------------------
+  - Une seule encre. Séries différenciées par opacité (100/60/35 %)
+    et par motif de trait (plein, pointillé, tirets).
+  - Grille line-soft, axes mono 10 px ink-muted, pas de lignes verticales.
+  - Aire max 8 % d'opacité. Pas de dégradé, pas de couleur par série.
+  - Tooltip : paper-matte, filet, mono 11 px, ombre de planche.
+  - Légende : mono 11 px avec un échantillon de trait, pas de pastille.
+
+7.12 États vides, chargement, erreur
+--------------------------------------------------------------------------------
+  Vide       : glyphe 8 %, titre Fraunces 1.5rem, une phrase, un bouton.
+               Centré, 240 px de haut, aucun dessin.
+               Exemple : « No modules yet. » + « Add your first module. »
+  Chargement : skeleton paper-deep, pulse d'opacité 0.55 → 0.85, 1.2 s.
+               Pas de shimmer en dégradé.
+  Erreur     : même gabarit que le vide, bord gauche danger 2 px,
+               message technique en mono 11 px repliable.
+               Exemple : « The API isn't responding. » + « Try again. »
+  404        : « 404 » en Fraunces 12rem à 8 %, code mono,
+               un bouton « Back to overview ».
+
+7.13 Auth et setup
+--------------------------------------------------------------------------------
+  - Carte centrée 420 px sur fond paper, filet 1 px, rayon 4 px.
+  - Titre Fraunces 2rem, phrase courte, labels mono.
+  - Un seul bouton Discord, primaire encre : « Continue with Discord ».
+  - Pas de split-screen, pas d'image de fond, pas de citation marketing.
+  - Setup : étapes numérotées 01/02/03 en mono, filets entre les étapes.
+    Libellés : « Choose a server », « Pick your modules », « Done ».
+
+7.14 Docs
+--------------------------------------------------------------------------------
+  - Même coque que le dashboard, colonne de lecture 68ch.
+  - Titres Fraunces, corps Inter, code Space Mono 0.8125rem sur paper-deep.
+  - Bloc de code : filet 1 px, rayon 2 px, padding 16 px, pas de barre de titre.
+  - Table des matières : mono 11 px, item actif avec barre gauche 2 px.
+
+7.15 Thèmes existants
+--------------------------------------------------------------------------------
+  - Le thème clair devient le thème signature et le thème par défaut.
+    Identifiant conservé : « light ». Libellé : « Paper ».
+  - Le thème « classic » devient l'alternatif sombre, libellé « Ink »,
+    avec un accent monochrome (ink) au lieu de la braise.
+  - Les thèmes communautaires (catppuccin, dracula, nord) gardent leur
+    palette, mais adoptent la même typographie, les mêmes rayons, les mêmes
+    filets et le même mouvement. Aucune exception de mise en page.
+  - Le sélecteur de thème affiche des échantillons paper/ink, pas des
+    captures d'écran.
+  - Si le thème clair reste « light », l'attribut color-scheme doit être
+    « light » et DEFAULT_THEME_ID doit pointer dessus.
+  - Retirer toute référence à #A04F1E et #E08A4C du thème signature.
+
+
+================================================================================
+8. VOIX ET MICROCOPY
+================================================================================
+
+Langue : anglais (en), partout. Aucun français visible dans le produit :
+ni bouton, ni erreur, ni état vide, ni email, ni métadonnée, ni page 404.
+Orthographe en-US, cohérente d'une page à l'autre.
+
+Ton : calme, précis, légèrement littéraire. On parle comme un artisan, pas
+comme un marketeur.
+
+  - Sentence case pour les titres et les phrases. Minuscules pour la marque,
+    les labels mono et la navigation.
+  - Phrases courtes. Un point plutôt qu'une virgule.
+  - Pas d'emoji, pas de point d'exclamation, pas de « 🚀 ».
+  - Pas de superlatifs. Des adjectifs concrets : quiet, traceable, fast.
+  - Boutons à l'impératif : « Add to Discord », « Save », « See the modules ».
+  - Chiffres précis, jamais « thousands of servers ».
+  - Les états système parlent vrai : « The API isn't responding. »,
+    pas « Oops! Something went wrong. ».
+  - Une seule signature émotionnelle autorisée : « the bot you forget about ».
+  - Les glyphes chinois ne sont jamais traduits ni commentés dans l'UI :
+    ce sont des sceaux, pas des mots.
+
+
+================================================================================
+9. ACCESSIBILITÉ ET PERFORMANCE
+================================================================================
+
+  - Contraste : 4.5:1 minimum pour le texte courant, 3:1 pour les grands
+    titres. ink-dim et ink-muted sont calibrés pour paper.
+  - Focus visible sur 100 % des éléments interactifs, y compris les lignes
+    de tableau et les cartes cliquables.
+  - Cible tactile : 44×44 px minimum sur mobile.
+  - Aucune information portée par la couleur seule.
+  - Le grain est aria-hidden et pointer-events: none.
+  - Les glyphes chinois sont décoratifs : aria-hidden, jamais porteurs
+    d'information. Le favicon a un alt text : « pinguin boat seal ».
+  - Fonte chinoise : sous-ensemble de 9 glyphes ou pile système, jamais le
+    fichier CJK complet. Aucun FOIT sur les sceaux.
+  - prefers-reduced-motion respecté partout, y compris le marquee.
+  - Le marquee se met en pause au survol et au focus clavier.
+  - Ordre de lecture et ordre DOM identiques. Pas de tabindex positif.
+  - Contenu réel visible sans JavaScript (sauf dashboard authentifié).
+  - Fontes : deux sous-ensembles latin maximum plus le sous-ensemble chinois
+    de 9 glyphes, preload de Fraunces, display: swap, pas de FOUT visible.
+  - Grain : une seule image SVG en data URI, aucune requête réseau.
+  - Animations : uniquement transform et opacity.
+  - Images : next/image, dimensions réservées, pas de CLS.
+  - Objectif : LCP < 2.0 s sur 4G, CLS < 0.02, pas de librairie d'animation
+    pour la landing (CSS pur pour le marquee et les révélations).
+
+
+================================================================================
+10. DO / DON'T
+================================================================================
+
+À FAIRE
+  ✓ Un seul accent : l'encre.
+  ✓ Des filets de 1 px plutôt que des ombres.
+  ✓ Une grande idée par section, beaucoup de vide.
+  ✓ Fraunces pour émouvoir, Inter pour lire, Space Mono pour informer.
+  ✓ Des planches encadrées avec légende numérotée.
+  ✓ Un seul marquee, une seule section teintée.
+  ✓ Des micro-mouvements de 3 px, pas de 30 px.
+  ✓ Tout le texte visible en anglais, simple et concret.
+  ✓ De vrais glyphes chinois, un par section, en sceau.
+  ✓ Des états vides calmes et utiles.
+
+À ÉVITER
+  ✗ Toute couleur décorative, tout dégradé, tout glow.
+  ✗ Les cartes à 12 px de rayon avec une ombre portée.
+  ✗ Les icônes colorées, les emojis, les illustrations 3D.
+  ✗ Le glassmorphism, les barres translucides, le flou.
+  ✗ Les animations qui bougent le layout ou suivent le curseur.
+  ✗ Les carrousels automatiques, les vidéos en autoplay.
+  ✗ Le texte centré sur plus de trois lignes.
+  ✗ Les majuscules en titres, les points d'exclamation.
+  ✗ Du français résiduel dans l'UI, les erreurs ou les métadonnées.
+  ✗ Des glyphes chinois inventés, aléatoires ou décoratifs en masse.
+  ✗ Charger une fonte CJK complète pour neuf caractères.
+  ✗ Plus d'un marquee, plus d'un mot en italique par page.
+
+
+================================================================================
+11. TOKENS PRÊTS À COLLER
+================================================================================
+
+11.1 Thème clair « Paper »
+--------------------------------------------------------------------------------
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --paper: #f7f4ec;
+  --paper-deep: #f1ece0;
+  --paper-matte: #fbfaf6;
+
+  --ink: #17150f;
+  --ink-strong: #0c0b08;
+  --ink-dim: #6b655a;
+  --ink-muted: #746d60;
+  --ink-bright: #0c0b08;
+
+  --accent-primary: var(--ink);
+  --accent-secondary: var(--ink-dim);
+  --accent-hover: var(--ink-strong);
+  --accent: var(--ink);
+  --accent-soft: rgba(23, 21, 15, 0.06);
+
+  --bar: #f7f4ec;
+  --surface: #fbfaf6;
+  --surface-2: #f4f0e7;
+  --surface-3: #ece7db;
+
+  --line: rgba(23, 21, 15, 0.14);
+  --line-soft: rgba(23, 21, 15, 0.08);
+  --line-strong: rgba(23, 21, 15, 0.24);
+
+  --ok: #2e5b45;
+  --ok-soft: rgba(46, 91, 69, 0.08);
+  --warn: #7a5a16;
+  --warn-soft: rgba(122, 90, 22, 0.09);
+  --danger: #8a3a2c;
+  --danger-soft: rgba(138, 58, 44, 0.08);
+  --info: #3c4b5a;
+  --info-soft: rgba(60, 75, 90, 0.08);
+
+  --f-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --f-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --f-cjk: "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+
+  /* alias pour rester compatible avec le code existant */
+  --font-display: var(--f-serif);
+  --font-sans: var(--f-sans);
+  --font-mono: var(--f-mono);
+  --font-cjk: var(--f-cjk);
+
+  --text-display: clamp(3.25rem, 9vw, 8rem);
+  --text-h2: clamp(2rem, 4.2vw, 3.75rem);
+  --text-h3: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-lead: clamp(1.0625rem, 1.4vw, 1.25rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-micro: 0.6875rem;
+
+  /* échelle existante, conservée pour les composants déjà écrits */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 3rem;
+
+  --radius-xs: 2px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius: 4px;
+  --radius-xl: 4px;
+
+  --shadow-plate: 0 32px 64px -32px rgba(23, 21, 15, 0.22);
+
+  --ease-join: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-fade: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --shell: 1240px;
+}
+
+11.2 Grain
+--------------------------------------------------------------------------------
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+11.3 Marquee
+--------------------------------------------------------------------------------
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.9rem;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+    justify-content: center;
+    width: 100%;
+  }
+  .marquee__track > :nth-child(2) { display: none; }
+}
+
+11.4 Soulignement de lien
+--------------------------------------------------------------------------------
+.link-underline {
+  position: relative;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-join);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+11.5 Planche
+--------------------------------------------------------------------------------
+.plate {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper-matte);
+  box-shadow: var(--shadow-plate);
+  padding: 8px;
+}
+
+.plate__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-family: var(--f-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+}
+
+11.6 Focus global
+--------------------------------------------------------------------------------
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+
+================================================================================
+12. MISE EN ŒUVRE — 5 ÉTAPES
+================================================================================
+
+ÉTAPE 1 — Tokens et thème
+  Fichiers : apps/web/styles/globals.css, packages/shared/src/themes.ts
+  - Remplacer la palette claire par « Paper ».
+  - Passer DEFAULT_THEME_ID à « light », libellé « Paper ».
+  - Accent monochrome, rayons 2/4 px, ombre de planche.
+  - Retirer #A04F1E et #E08A4C du thème signature.
+  - Vérifier que color-scheme reste « light ».
+
+ÉTAPE 2 — Typographie, grille, texture
+  Fichiers : apps/web/app/layout.tsx, apps/web/styles/globals.css
+  - Fraunces 500/600 avec opsz 144 sur les titres.
+  - Échelle display/h2/h3/lead/micro.
+  - Shell 1240 px, gouttière clamp, rythme 8 px.
+  - Grain global, focus global, sélection encre.
+  - Sous-ensemble chinois de 9 glyphes + mapping de la section 4.2.
+
+ÉTAPE 3 — Landing
+  Fichiers : apps/web/app/page.tsx, page.css, landing-client.tsx,
+            components/landing/DashboardVisual.tsx
+  - Hero retravaillé, un mot en italique.
+  - Marquee unique entre hero et raisons.
+  - Raisons en colonnes à filets, modules sans cartes.
+  - Planche produit avec légende fig. 01 — overview.
+  - FAQ à filets, CTA final, signature géante dans le footer.
+  - Micro-détails de survol, révélations 12 px.
+  - Copy anglaise sur toutes les sections, zéro français résiduel.
+  - Glyphes chinois en place : 企, 三, 模, 見, 問, 入, 印, 舟, 静.
+
+ÉTAPE 4 — Dashboard et composants
+  Fichiers : apps/web/styles/dashboard.css, packages/ui/src/components/*
+  - Coque, sidebar, topbar, en-têtes de page.
+  - KPI, tableaux, formulaires, boutons, badges, modales, toasts.
+  - Graphiques monochromes, états vides/chargement/erreur.
+  - Auth, setup, docs, 404.
+  - Supprimer les ombres et rayons > 6 px.
+
+ÉTAPE 5 — Finitions et contrôle
+  - Passer chaque page en revue à 360, 768, 1280 et 1440 px.
+  - Vérifier les contrastes, le focus clavier, reduced-motion.
+  - Vérifier qu'aucune couleur décorative ne subsiste.
+  - Vérifier zéro français résiduel : UI, erreurs, emails, métadonnées.
+  - Vérifier que chaque page porte son glyphe chinois, en vrai Unicode.
+  - Vérifier que la fonte chinoise ne charge que les 9 glyphes utiles.
+  - Vérifier que le marquee se met en pause et reste lisible sans JS.
+  - Comparer les captures avant/après, une page à la fois.
+
+
+================================================================================
+FIN — « Paper & Ink »
+A page should feel placed on a table, not projected on a screen.
+================================================================================

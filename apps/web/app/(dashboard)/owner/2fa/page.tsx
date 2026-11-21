@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { m as motion } from 'motion/react';
 import {
   Shield, ShieldCheck, ShieldOff, Key, Smartphone,
   CheckCircle, XCircle, RefreshCw
@@ -136,14 +135,14 @@ export default function Owner2FAPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <div className="mb-6">
         <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Authentification à deux facteurs</h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">Sécurisez votre accès owner avec 2FA.</p>
@@ -308,6 +307,6 @@ export default function Owner2FAPage() {
           </Button>
         </div>
       </Modal>
-    </motion.div>
+    </div>
   );
 }

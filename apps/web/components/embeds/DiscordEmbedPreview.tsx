@@ -53,7 +53,7 @@ export default function DiscordEmbedPreview({ data }: DiscordEmbedPreviewProps) 
                       height={20}
                       unoptimized
                       className="w-5 h-5 object-cover"
-                      onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                      onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => { (e.target as HTMLImageElement).style.display = 'none'; }}
                     />
                   )}
                   <span className="text-sm font-medium" style={{ color: '#dcddde' }}>
@@ -83,7 +83,7 @@ export default function DiscordEmbedPreview({ data }: DiscordEmbedPreviewProps) 
                 height={64}
                 unoptimized
                 className="w-16 h-16 rounded-md object-cover flex-shrink-0"
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => { (e.target as HTMLImageElement).style.display = 'none'; }}
               />
             )}
           </div>
@@ -114,7 +114,7 @@ export default function DiscordEmbedPreview({ data }: DiscordEmbedPreviewProps) 
                 height={270}
                 unoptimized
                 className="max-w-full h-auto rounded-md"
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => { (e.target as HTMLImageElement).style.display = 'none'; }}
               />
             </div>
           )}

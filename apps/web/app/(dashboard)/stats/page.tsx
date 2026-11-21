@@ -1,9 +1,8 @@
 ﻿'use client';
 import { useEffect, useState } from 'react';
 import { Cpu, Activity, Server, Users, Terminal, Clock } from 'lucide-react';
-import { Card, KPICard, Skeleton, ErrorMessage, Button } from '@pinguin/ui';
+import { Card, KPICard, StatGrid, Skeleton, ErrorMessage, Button } from '@pinguin/ui';
 import { PageLayout } from '@/components/layout/PageLayout';
-import { Plate } from '@/components/Plate';
 import { fetchMetricsSnapshots, type SystemMetricsSnapshot } from '@/lib/api';
 import { formatNumber, formatDuration } from '@/lib/utils';
 import { useVisibleInterval } from '@/lib/hooks';
@@ -15,13 +14,11 @@ export default function StatsPage() {
   const [snapshots, setSnapshots] = useState<SystemMetricsSnapshot[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [lastUpdate, setLastUpdate] = useState<Date | null>(null);
 
   const loadSnapshots = async () => {
     try {
       const response = await fetchMetricsSnapshots();
       setSnapshots(response.data?.snapshots ?? []);
-      setLastUpdate(new Date());
       setError(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'could not load');
@@ -52,71 +49,55 @@ export default function StatsPage() {
   const tooltip = {
     backgroundColor: 'var(--bar)',
     border: '1px solid var(--line)',
-    borderRadius: 0,
+    borderRadius: 'var(--radius-sm)',
     labelStyle: { color: 'var(--ink-dim)', fontFamily: 'var(--f-mono)', fontSize: 10 },
     itemStyle: { color: 'var(--ink)', fontFamily: 'var(--f-mono)', fontSize: 10 },
   } as const;
 
   if (error) {
     return (
-      <PageLayout title="system metrics" eyebrow="06 · metrics" glyph="計">
-        <ErrorMessage title="could not load" message={error} onRetry={loadSnapshots} />
+      <PageLayout title="Statistiques">
+        <ErrorMessage title="Chargement impossible" message={error} onRetry={loadSnapshots} />
       </PageLayout>
     );
   }
 
   const kpis = latest
     ? [
-        { icon: <Cpu size={14} />, label: 'cpu', value: `${latest.cpuUsage.toFixed(1)}%` },
-        { icon: <Activity size={14} />, label: 'ram', value: `${latest.ramUsage.toFixed(1)}%` },
-        { icon: <Server size={14} />, label: 'servers', value: formatNumber(latest.guildCount) },
-        { icon: <Users size={14} />, label: 'members', value: formatNumber(latest.userCount) },
-        { icon: <Terminal size={14} />, label: 'commands', value: formatNumber(latest.commandCount) },
-        { icon: <Clock size={14} />, label: 'uptime', value: formatDuration(latest.uptimeSeconds) },
+        { icon: <Cpu size={16} />, label: 'CPU', value: `${latest.cpuUsage.toFixed(1)}%` },
+        { icon: <Activity size={16} />, label: 'RAM', value: `${latest.ramUsage.toFixed(1)}%` },
+        { icon: <Server size={16} />, label: 'Serveurs', value: formatNumber(latest.guildCount) },
+        { icon: <Users size={16} />, label: 'Membres', value: formatNumber(latest.userCount) },
+        { icon: <Terminal size={16} />, label: 'Commandes', value: formatNumber(latest.commandCount) },
+        { icon: <Clock size={16} />, label: 'Disponibilité', value: formatDuration(latest.uptimeSeconds) },
       ]
     : [];
 
   return (
     <PageLayout
-      title="system metrics"
-      eyebrow="06 · metrics"
-      glyph="計"
-      description="samples every thirty seconds. this page is read only; nothing here writes back to the bot."
+      title="Statistiques"
+      description="Mis à jour toutes les 30 secondes."
       actions={
-        <>
-          {lastUpdate && (
-            <span className="caption">updated {lastUpdate.toLocaleTimeString('en-GB')}</span>
-          )}
-          <Button size="sm" onClick={loadSnapshots}>
-            refresh
-          </Button>
-        </>
+        <Button size="sm" onClick={loadSnapshots}>
+          Actualiser
+        </Button>
       }
     >
-      {loading ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))', borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
-              <Skeleton variant="card" style={{ height: '6.5rem' }} />
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(12rem, 1fr))', borderTop: '1px solid var(--line)', borderLeft: '1px solid var(--line)' }}>
-          {kpis.map((kpi) => (
-            <div key={kpi.label} style={{ borderRight: '1px solid var(--line)', borderBottom: '1px solid var(--line)' }}>
-              <KPICard label={kpi.label} value={kpi.value} icon={kpi.icon} />
-            </div>
-          ))}
-        </div>
-      )}
+      <StatGrid>
+        {loading
+          ? Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="h-20 w-full" />
+            ))
+          : kpis.map((kpi) => (
+              <KPICard key={kpi.label} label={kpi.label} value={kpi.value} icon={kpi.icon} />
+            ))}
+      </StatGrid>
 
-      <div className="content-grid">
-        <div className="content-grid__body stack">
-          <Card>
-            <div className="panel__head">
-              <h2 className="panel__title">cpu and memory</h2>
-              <span className="label">last 24 h</span>
+      <div className="stack">
+        <Card>
+          <div className="panel__head">
+            <h2 className="panel__title">CPU et mémoire</h2>
+              <span className="label">dernières 24 h</span>
             </div>
             {loading ? (
               <Skeleton style={{ height: '16rem', width: '100%' }} />
@@ -126,26 +107,26 @@ export default function StatsPage() {
               </div>
             ) : (
               <p className="caption" style={{ paddingBlock: '2rem', textAlign: 'center' }}>
-                no sample recorded yet
+                Aucune mesure enregistrée pour l’instant.
               </p>
             )}
           </Card>
 
           <Card>
             <div className="panel__head">
-              <h2 className="panel__title">sample ledger</h2>
-              <span className="label">last eight</span>
+              <h2 className="panel__title">Dernières mesures</h2>
+              <span className="label">huit dernières</span>
             </div>
             <div className="w-full overflow-x-auto">
-              <table className="table">
+              <table className="table" aria-label="Dernières mesures du système">
                 <thead>
                   <tr>
-                    <th>time</th>
-                    <th>cpu</th>
-                    <th>ram</th>
-                    <th>servers</th>
-                    <th>members</th>
-                    <th>commands</th>
+                    <th scope="col">Heure</th>
+                    <th scope="col">CPU</th>
+                    <th scope="col">RAM</th>
+                    <th scope="col">Serveurs</th>
+                    <th scope="col">Membres</th>
+                    <th scope="col">Commandes</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -162,7 +143,7 @@ export default function StatsPage() {
                   {snapshots.length === 0 && (
                     <tr>
                       <td colSpan={6} style={{ textAlign: 'center', padding: '1.6rem' }}>
-                        <span className="caption">no sample yet</span>
+                        <span className="caption">Aucune mesure pour l’instant</span>
                       </td>
                     </tr>
                   )}
@@ -170,11 +151,6 @@ export default function StatsPage() {
               </table>
             </div>
           </Card>
-        </div>
-
-        <aside className="content-grid__plate">
-          <Plate name="sphere" />
-        </aside>
       </div>
     </PageLayout>
   );

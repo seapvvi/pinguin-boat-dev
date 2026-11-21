@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { m as motion } from 'motion/react';
 import { Search, Ban, LogOut, ChevronLeft, ChevronRight, Settings, ShieldAlert } from 'lucide-react';
 import { Card, Input, Button, Badge, Skeleton, EmptyState, ErrorMessage, Modal, Select, Table } from '@pinguin/ui';
 import type { Column } from '@pinguin/ui';
@@ -98,7 +97,7 @@ export default function OwnerServersPage() {
               width={32}
               height={32}
               className="w-8 h-8 rounded-[0px]"
-              onError={(e) => {
+              onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                 e.currentTarget.style.display = 'none';
                 e.currentTarget.nextElementSibling?.classList.remove('hidden');
               }}
@@ -137,14 +136,14 @@ export default function OwnerServersPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={() => load(page)} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Gestion des serveurs</h1>
@@ -249,6 +248,6 @@ export default function OwnerServersPage() {
           <Button variant="danger" size="sm" loading={actionLoading} onClick={handleForceLeave}>Confirmer le départ</Button>
         </div>
       </Modal>
-    </motion.div>
+    </div>
   );
 }

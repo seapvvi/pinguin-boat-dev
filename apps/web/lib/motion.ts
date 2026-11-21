@@ -37,20 +37,3 @@ export const itemVariants = {
   visible: { opacity: 1, y: 0, transition: { ...SPRING_SNAPPY } },
 };
 
-// Variant d'entrée de page
-export const pageVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.22, ease: EASE_OUT_EXPO },
-  },
-};
-
-// Variante réduite pour prefers-reduced-motion
-// (uniquement opacity, pas de déplacement)
-export const pageVariantsReduced = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { duration: 0.15 } },
-};
-

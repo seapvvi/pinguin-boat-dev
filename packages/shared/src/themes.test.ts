@@ -13,27 +13,27 @@ import {
 } from "./themes";
 
 describe("theme registry", () => {
-  it("ships the four free palettes, classic first", () => {
+  it("ships three free palettes, classic first", () => {
     expect(FREE_THEMES.map((theme) => theme.id)).toEqual([
       "classic",
       "dark",
-      "oled",
       "light",
     ]);
     expect(FREE_THEMES[0]).toBe(CLASSIC_THEME);
-    expect(DEFAULT_THEME_ID).toBe("classic");
+    expect(DEFAULT_THEME_ID).toBe("light");
+    expect(FREE_THEMES[2].label).toBe("Paper");
   });
 
-  it("keeps community palettes behind the supporter tier", () => {
-    expect(SUPPORTER_THEMES.length).toBeGreaterThanOrEqual(6);
-    expect(SUPPORTER_THEMES.map((theme) => theme.id)).toContain("everforest");
-    expect(SUPPORTER_THEMES.map((theme) => theme.id)).toContain("catppuccin");
+  it("keeps three curated community palettes behind the supporter tier", () => {
+    expect(SUPPORTER_THEMES.map((theme) => theme.id)).toEqual([
+      "catppuccin",
+      "dracula",
+      "nord",
+    ]);
     expect(SUPPORTER_THEMES.every((theme) => theme.tier === "supporter")).toBe(
       true,
     );
-    expect(THEME_LIST).toHaveLength(
-      FREE_THEMES.length + SUPPORTER_THEMES.length,
-    );
+    expect(THEME_LIST).toHaveLength(6);
   });
 
   it("resolves every registered id without collisions", () => {
@@ -47,14 +47,14 @@ describe("theme registry", () => {
   it("normalizes legacy and unknown values", () => {
     expect(normalizeThemeId("halftone")).toBe("classic");
     expect(normalizeThemeId("HALFTONE")).toBe("classic");
-    expect(normalizeThemeId("tokyo-night")).toBe("tokyo-night");
+    expect(normalizeThemeId("tokyo-night")).toBe("classic");
     expect(normalizeThemeId("not-a-theme")).toBe(DEFAULT_THEME_ID);
     expect(normalizeThemeId(undefined)).toBe(DEFAULT_THEME_ID);
   });
 
   it("gates supporter themes on the supporter flag", () => {
     expect(isThemeAllowed("classic", false)).toBe(true);
-    expect(isThemeAllowed("oled", false)).toBe(true);
+    expect(isThemeAllowed("light", false)).toBe(true);
     expect(isThemeAllowed("catppuccin", false)).toBe(false);
     expect(isThemeAllowed("catppuccin", true)).toBe(true);
     expect(isSupporterTheme("nord")).toBe(true);

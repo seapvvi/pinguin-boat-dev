@@ -36,7 +36,7 @@ export default function EmbedPreview({ embed }: EmbedPreviewProps) {
               loading="lazy"
               referrerPolicy="no-referrer"
               className="w-6 h-6"
-              onError={(e) => {
+              onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                 (e.target as HTMLImageElement).style.display = 'none';
               }}
             />
@@ -96,7 +96,7 @@ export default function EmbedPreview({ embed }: EmbedPreviewProps) {
             loading="lazy"
             referrerPolicy="no-referrer"
             className="max-w-full h-auto rounded-[var(--radius-sm)]"
-            onError={(e) => {
+            onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}
           />
@@ -115,7 +115,7 @@ export default function EmbedPreview({ embed }: EmbedPreviewProps) {
             loading="lazy"
             referrerPolicy="no-referrer"
             className="w-20 h-20 rounded-[var(--radius-sm)] object-cover"
-            onError={(e) => {
+            onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
               (e.target as HTMLImageElement).style.display = 'none';
             }}
           />

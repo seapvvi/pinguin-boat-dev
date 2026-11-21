@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { m as motion } from 'motion/react';
 import { Search, Ban, ChevronLeft, ChevronRight, Settings, ShieldAlert } from 'lucide-react';
 import { Card, Input, Button, Badge, Skeleton, EmptyState, ErrorMessage, Modal, Select, Table } from '@pinguin/ui';
 import type { Column } from '@pinguin/ui';
@@ -87,7 +86,7 @@ export default function OwnerUsersPage() {
               width={32}
               height={32}
               className="w-8 h-8 rounded-[0px]"
-              onError={(e) => {
+              onError={(e: React.SyntheticEvent<HTMLImageElement, Event>) => {
                 const idx = u.discriminator && u.discriminator !== '0'
                   ? parseInt(u.discriminator) % 5
                   : (Number(BigInt(String(u.discordId).replace(/\D/g, '')) >> 22n) % 6);
@@ -124,14 +123,14 @@ export default function OwnerUsersPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={() => load(page)} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Gestion des utilisateurs</h1>
@@ -221,6 +220,6 @@ export default function OwnerUsersPage() {
           </div>
         )}
       </Modal>
-    </motion.div>
+    </div>
   );
 }

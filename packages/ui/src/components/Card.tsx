@@ -14,12 +14,12 @@ export function Card({ children, className, padding = true, hover = false, style
   return (
     <div
       className={cn(
-        'bg-transparent border border-[var(--line-soft)]',
-        padding && 'p-5',
-        hover && 'transition-colors duration-300 hover:border-[var(--line)]',
+        'card',
+        !padding && 'card--flush',
+        hover && 'card--hover',
         className,
       )}
-      style={{ borderRadius: 0, ...style }}
+      style={style}
     >
       {children}
     </div>

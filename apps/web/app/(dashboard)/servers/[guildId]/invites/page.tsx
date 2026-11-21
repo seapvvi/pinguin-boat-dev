@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
-import { m as motion } from 'motion/react';
 import { RefreshCw, Search, Trash2, UserPlus } from 'lucide-react';
 import { Button, Input, Table, EmptyState } from '@pinguin/ui';
 import { ErrorMessage } from '@pinguin/ui';
@@ -94,14 +93,14 @@ export default function InvitesPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+      <div className="js-fade">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <PageLayout
         title="Invitations"
         description="Classement des invitations du serveur."
@@ -145,6 +144,6 @@ export default function InvitesPage() {
           )}
         </SectionCard>
       </PageLayout>
-    </motion.div>
+    </div>
   );
 }

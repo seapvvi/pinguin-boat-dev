@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { m as motion } from 'motion/react';
 import {
   Crown, Flag
 } from 'lucide-react';
@@ -61,14 +60,14 @@ export default function OwnerPremiumPage() {
 
   if (error) {
     return (
-      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-6">
+      <div className="js-fade p-6">
         <ErrorMessage title="Erreur" message={error} onRetry={load} />
-      </motion.div>
+      </div>
     );
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+    <div className="js-fade">
       <div className="mb-6">
         <h1 className="text-2xl font-semibold text-[var(--text-primary)]">Gestion Premium</h1>
         <p className="text-sm text-[var(--text-secondary)] mt-1">Gérez les plans premium, feature flags et accès.</p>
@@ -134,6 +133,6 @@ export default function OwnerPremiumPage() {
       </Modal>
 
 
-    </motion.div>
+    </div>
   );
 }

@@ -1,12 +1,13 @@
 ﻿"use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
+import { Logo } from "@pinguin/ui";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import OwnerPopupListener from "./OwnerPopupListener";
 import CommandPalette from "./CommandPalette";
-import { Plate, PLATE_LABEL } from "./Plate";
 import { SUPPORTER_STORAGE_KEY } from "@pinguin/shared/themes";
 import { getUser, logout as authLogout, type User } from "@/lib/auth";
 import { usePreview } from "@/lib/preview";
@@ -15,8 +16,6 @@ interface DashboardLayoutProps {
   children: ReactNode;
   guildId?: string;
 }
-
-const MARKS = ["企", "港", "記", "組", "版", "印"];
 
 export default function DashboardLayout({
   children,
@@ -82,22 +81,14 @@ export default function DashboardLayout({
         }}
       >
         <div style={{ textAlign: "center" }}>
-          <span
-            className="cjk"
-            style={{ fontSize: "2.4rem", opacity: 0.5 }}
-            aria-hidden="true"
-          >
-            印
-          </span>
+          <Logo withText size={26} />
           <p className="caption" style={{ marginTop: "0.9rem" }}>
-            loading
+            Chargement…
           </p>
         </div>
       </div>
     );
   }
-
-  const mark = MARKS[Math.abs(hashCode(pathname)) % MARKS.length];
 
   return (
     <div className="app">
@@ -122,8 +113,8 @@ export default function DashboardLayout({
 
         {preview && (
           <p className="caption app__preview-note" role="status">
-            preview · sample data, no discord session. saving and toggles are
-            disabled.
+            Aperçu · données d&apos;exemple, aucune session Discord. Les
+            modifications sont désactivées.
           </p>
         )}
 
@@ -133,45 +124,23 @@ export default function DashboardLayout({
           </div>
         </main>
 
-        <footer className="app__footer folio--bar">
+        <footer className="app__footer">
           <div className="shell app__footer-inner">
+            <span className="caption">© 2026 pinguin boat</span>
             <span className="caption">
-              © 2026 pinguin boat —{" "}
+              <Link href="/docs">Docs</Link> · <Link href="/soutien">Support</Link>{" "}
+              ·{" "}
               <a
-                className="link-arrow"
-                href="https://e-z.bio/pvi"
+                href="https://discord.gg/EJHhcYkXMQ"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: "0.55rem", display: "inline-flex" }}
               >
-                pvvi
+                Discord
               </a>
-            </span>
-            <span
-              className="caption"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.8rem",
-              }}
-            >
-              <span>colophon · fraunces &amp; space mono</span>
-              <span
-                aria-hidden="true"
-                className="cjk"
-                style={{ fontSize: "0.85rem" }}
-              >
-                印
-              </span>
             </span>
           </div>
         </footer>
       </div>
-
-      <Plate name="moon" className="app__watermark-plate" decorative />
-      <span aria-hidden="true" className="app__mark cjk">
-        {mark}
-      </span>
 
       <CommandPalette
         isOwner={Boolean(user?.isOwner)}
@@ -184,14 +153,3 @@ export default function DashboardLayout({
     </div>
   );
 }
-
-function hashCode(value: string): number {
-  let hash = 0;
-  for (let i = 0; i < value.length; i += 1) {
-    hash = (hash << 5) - hash + value.charCodeAt(i);
-    hash |= 0;
-  }
-  return hash;
-}
-
-export { PLATE_LABEL };

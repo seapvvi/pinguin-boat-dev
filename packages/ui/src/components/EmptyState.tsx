@@ -15,27 +15,18 @@ interface EmptyStateProps {
 
 export function EmptyState({ icon, title, description, action, className }: EmptyStateProps) {
   return (
-    <div
-      className={cn('flex flex-col items-center justify-center py-12 px-6 text-center', className)}
-      style={{ borderTop: '1px solid var(--line-soft)' }}
-    >
+    <div className={cn('empty-state', className)}>
       {icon && (
-        <span aria-hidden="true" className="text-[var(--ink-dim)] mb-3" style={{ opacity: 0.7 }}>
+        <span aria-hidden="true" className="empty-state__icon">
           {icon}
         </span>
       )}
-      <h3 className="card-title mb-1">{title}</h3>
-      {description && (
-        <p className="note" style={{ textAlign: 'center', marginTop: '0.3rem' }}>
-          {description}
-        </p>
-      )}
+      <h3 className="card-title">{title}</h3>
+      {description && <p className="note">{description}</p>}
       {action && (
-        <div style={{ marginTop: '1rem' }}>
-          <Button variant="secondary" size="sm" onClick={action.onClick}>
-            {action.label}
-          </Button>
-        </div>
+        <Button variant="secondary" size="sm" onClick={action.onClick}>
+          {action.label}
+        </Button>
       )}
     </div>
   );
