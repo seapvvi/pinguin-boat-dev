@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, Space_Mono } from "next/font/google";
+import { Fraunces, Space_Grotesk, Space_Mono } from "next/font/google";
 import { THEME_BOOT_SCRIPT } from "@pinguin/shared/themes";
 import "../styles/globals.css";
 import { Providers } from "./providers";
@@ -9,13 +9,14 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-fraunces",
+  style: ["normal", "italic"],
   axes: ["opsz", "SOFT", "WONK"],
 });
 
-const inter = Inter({
+const grotesk = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-space-grotesk",
 });
 
 const spaceMono = Space_Mono({
@@ -42,8 +43,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${spaceMono.variable}`}
-      data-theme="light"
+      className={`${fraunces.variable} ${grotesk.variable} ${spaceMono.variable}`}
+      data-theme="classic"
       suppressHydrationWarning
     >
       <body>

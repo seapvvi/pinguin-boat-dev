@@ -1,51 +1,31 @@
-﻿import type { CSSProperties } from "react";
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
-import { BellOff, Blocks, ScrollText } from "lucide-react";
 import LandingClient from "./landing-client";
-import { DashboardVisual } from "@/components/landing/DashboardVisual";
 import { MODULES, FEATURES } from "@/lib/landing-data";
 import "./page.css";
 
 export const metadata: Metadata = {
-  title: "pinguin boat — le bot Discord qui se fait oublier",
+  title: "pinguin boat — the bot you forget about",
   description:
-    "19 modules, un dashboard et aucune commande à mémoriser. Modération, musique, niveaux, tickets et giveaways, configurés depuis le web. Gratuit pendant l'alpha.",
+    "Nineteen modules, one dashboard, no commands to memorize. Free during the alpha.",
 };
-
-const FEATURE_ICONS = {
-  blocks: Blocks,
-  scroll: ScrollText,
-  bell: BellOff,
-};
-
-const PRODUCT_POINTS = [
-  {
-    title: "Vue d'ensemble",
-    desc: "Les chiffres du serveur en un coup d'œil.",
-  },
-  {
-    title: "Modules",
-    desc: "Un interrupteur et des réglages par module.",
-  },
-  {
-    title: "Audit",
-    desc: "Chaque action, avec son auteur et sa date.",
-  },
-];
 
 const FAQ = [
   {
-    q: "C'est gratuit ?",
-    a: "Oui. Tous les modules sont disponibles pendant l'alpha.",
+    q: "Is it free?",
+    a: "Yes. Every module is available while the alpha runs.",
   },
   {
-    q: "Il faut un compte ?",
-    a: "Non. Votre compte Discord suffit.",
+    q: "Do I need an account?",
+    a: "No. Your Discord account is the account.",
   },
   {
-    q: "Et mes données ?",
-    a: "Aucun cookie publicitaire, aucune analytics.",
+    q: "What about my data?",
+    a: "No advertising cookies, no third-party analytics.",
+  },
+  {
+    q: "Is it open source?",
+    a: "Yes. Fork it, read it, change it — the code is public.",
   },
 ];
 
@@ -56,10 +36,10 @@ export default function LandingPage() {
     name: "pinguin boat",
     applicationCategory: "BusinessApplication",
     operatingSystem: "Discord",
-    inLanguage: "fr",
+    inLanguage: "en",
     description:
-      "Un bot Discord et un dashboard : 19 modules configurables depuis le web, sans commande à mémoriser.",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      "A Discord bot and a dashboard: nineteen modules configured from the web, with no command to memorize.",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
 
   return (
@@ -71,155 +51,231 @@ export default function LandingPage() {
       />
       <LandingClient />
 
-      <section className="folio">
-        <div className="shell">
-          <header className="sec-head js-fade">
-            <span className="sec-head__mark" aria-hidden="true">三</span>
-            <h2 className="section-title">Trois raisons de l&apos;utiliser.</h2>
-          </header>
-
-          <div className="folio-cards js-fade">
-            {FEATURES.map((f, i) => {
-              const Icon = FEATURE_ICONS[f.icon];
-              return (
-                <article className="folio-card" key={f.title}>
-                  <span className="folio-card__mark" aria-hidden="true">
-                    {["管", "記", "静"][i]}
-                  </span>
-                  <Icon size={16} strokeWidth={1.5} aria-hidden="true" />
-                  <h3 className="card-title">{f.title}</h3>
-                  <p className="note">{f.desc}</p>
-                </article>
-              );
-            })}
-          </div>
+      {/* ── marquee: the signature band between hero and reasons ── */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee__track">
+          <span className="marquee__group">
+            pinguin boat <i>·</i> the bot you forget about <i>·</i> 19 modules{" "}
+            <i>·</i> open source <i>·</i>&nbsp;
+          </span>
+          <span className="marquee__group">
+            pinguin boat <i>·</i> the bot you forget about <i>·</i> 19 modules{" "}
+            <i>·</i> open source <i>·</i>&nbsp;
+          </span>
         </div>
-      </section>
+      </div>
 
-      <section className="folio" id="modules">
-        <div className="shell">
-          <header className="sec-head js-fade">
-            <span className="sec-head__mark" aria-hidden="true">模</span>
+      {/* ── 01 · focus: one wide statement, then an indexed ledger ── */}
+      <section className="sec sec--focus" id="focus" data-glyph="静">
+        <div className="wrap sec__in sec__in--no-plate" data-fade>
+          <div className="sec__head">
+            <p className="aside">
+              <span className="cjk" aria-hidden="true">
+                静
+              </span>
+            </p>
             <h2 className="section-title">
-              19 modules. Un interrupteur chacun.
+              a whole bot, not a pile of commands.
             </h2>
-            <p className="sec-head__note">
-              Activez seulement ce dont votre serveur a besoin.
+            <p className="note">
+              everything happens from the dashboard. no prefix to memorize, no
+              command list to keep open — you set it once and it stays out of
+              the way.
             </p>
-          </header>
+          </div>
 
-          <div className="modules-grid reveal-stagger">
-            {MODULES.map((m, i) => (
-              <article
-                className="module-card"
-                key={m.name}
-                style={{ "--i": Math.min(i, 12) } as CSSProperties}
-              >
-                <span className="module-card__mark" aria-hidden="true">
-                  {{ modération: "警", communauté: "社", configuration: "設", divertissement: "遊" }[m.category]}
+          <ol className="ledger">
+            {FEATURES.map((f, i) => (
+              <li key={f.index}>
+                <span className="ledger__n">
+                  {f.index}
+                  <span className="ledger__tag">{f.glyph}</span>
                 </span>
-                <span className="module-card__cat">{m.category}</span>
-                <h3 className="module-card__name">{m.name}</h3>
-                <p className="module-card__desc">{m.desc}</p>
-              </article>
+                <h3 className="ledger__title">{f.title}</h3>
+                <p className="ledger__text">
+                  {
+                    [
+                      "no noise, no spam, nothing that gets in the way of a conversation.",
+                      "every module is a switch you can flip, per server, in seconds.",
+                      "moderation, logs and audit so you always know what happened.",
+                    ][i]
+                  }
+                </p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      <section className="folio" id="produit">
-        <div className="shell">
-          <header className="sec-head js-fade">
-            <span className="sec-head__mark" aria-hidden="true">見</span>
-            <h2 className="section-title">Tout votre serveur, sur un écran.</h2>
-            <p className="sec-head__note">
-              Une seule interface pour configurer, vérifier et corriger.
+      {/* ── a thin band: the honest status line ── */}
+      <aside className="band" aria-label="project status">
+        <div className="wrap band__in" data-fade>
+          <p className="band__k">
+            <span className="cjk" aria-hidden="true">
+              無
+            </span>
+            <span>status</span>
+          </p>
+          <p className="band__t">alpha, and free while it runs.</p>
+          <p className="band__d">
+            nineteen modules are live. more may follow — the code is open, so
+            you can watch it grow.
+          </p>
+          <a className="band__a" href="#modules">
+            see the modules <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+
+      {/* ── 02 · community: three cards with a character each ── */}
+      <section className="sec sec--community" id="community" data-glyph="群">
+        <div className="wrap sec__in sec__in--no-plate" data-fade>
+          <div className="sec__head">
+            <p className="aside">
+              <span className="cjk" aria-hidden="true">
+                群
+              </span>
             </p>
-          </header>
+            <h2 className="section-title">it's a community first.</h2>
+            <p className="note">
+              a group of people who like building things and picking software
+              apart. come in with an idea, a question or a bug — all three work.
+            </p>
+          </div>
 
-          <div className="product__grid js-fade">
-            <div className="product__shot">
-              <DashboardVisual />
+          <div className="body">
+            <div className="cards">
+              <article className="card">
+                <span className="card__cjk cjk" aria-hidden="true">
+                  換
+                </span>
+                <h3 className="card-title">made to be changed.</h3>
+                <p>
+                  everything we publish is open source, so you can fork it and
+                  fit it to your own server.
+                </p>
+              </article>
+              <article className="card">
+                <span className="card__cjk cjk" aria-hidden="true">
+                  家
+                </span>
+                <h3 className="card-title">one place for everyone.</h3>
+                <p>same community, whatever os or setup you happen to run.</p>
+              </article>
+              <article className="card">
+                <span className="card__cjk cjk" aria-hidden="true">
+                  協
+                </span>
+                <h3 className="card-title">let's build together.</h3>
+                <p>
+                  issues, pull requests and half-formed ideas are all welcome.
+                </p>
+              </article>
             </div>
-            <ul className="product__points">
-              {PRODUCT_POINTS.map((p, i) => (
-                <li key={p.title}>
-                  <span className="product__point-mark" aria-hidden="true">
-                    {["見", "管", "記"][i]}
-                  </span>
-                  <h3 className="card-title">{p.title}</h3>
-                  <p className="note">{p.desc}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
 
-      <section className="folio" id="faq">
-        <div className="shell">
-          <header className="sec-head js-fade">
-            <span className="sec-head__mark" aria-hidden="true">問</span>
-            <h2 className="section-title">Questions fréquentes.</h2>
-          </header>
+      {/* ── 03 · modules ── */}
+      <section className="sec" id="modules" data-glyph="模">
+        <div className="wrap sec__in sec__in--no-plate" data-fade>
+          <div className="sec__head">
+            <p className="aside">
+              <span className="cjk" aria-hidden="true">
+                模
+              </span>
+            </p>
+            <h2 className="section-title">everything installed.</h2>
+            <p className="note">
+              nineteen modules, all included. no add-ons, no tiers, no locked
+              features.
+            </p>
+          </div>
 
-          <div className="faq js-fade">
+          <ul className="mod-list">
+            {MODULES.map((m) => (
+              <li key={m.name}>{m.name}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── 04 · faq ── */}
+      <section className="sec" id="faq" data-glyph="問">
+        <div className="wrap sec__in sec__in--no-plate" data-fade>
+          <div className="sec__head">
+            <p className="aside">
+              <span className="cjk" aria-hidden="true">
+                問
+              </span>
+            </p>
+            <h2 className="section-title">common questions.</h2>
+          </div>
+
+          <div className="faq__q">
             {FAQ.map((row) => (
-              <details className="faq__row" key={row.q}>
+              <details className="qa" key={row.q}>
                 <summary>{row.q}</summary>
-                <p className="faq__answer">{row.a}</p>
+                <p>{row.a}</p>
               </details>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="folio cta-final">
-        <div className="shell cta-final__inner js-fade">
-          <span className="cta-final__mark" aria-hidden="true">入</span>
-          <h2 className="section-title">Commencez avec un serveur.</h2>
-          <p className="note">Gratuit pendant l&apos;alpha. Aucune carte bancaire.</p>
-          <Link
-            href="/auth/login"
-            className="btn btn--solid"
-            prefetch={false}
-          >
-            Ouvrir le dashboard
-          </Link>
+      {/* ── 05 · join: the last call, on paper ── */}
+      <section className="sec sec--join" id="join">
+        <div className="wrap sec__in sec__in--no-plate" data-fade>
+          <div className="sec__head">
+            <p className="aside">
+              <span className="cjk" aria-hidden="true">
+                入
+              </span>
+            </p>
+            <h2 className="section-title">join us early.</h2>
+            <p className="note">
+              the alpha is the best moment to show up — everything is free while
+              it runs.
+            </p>
+            <Link href="/auth/login" className="btn btn--big" prefetch={false}>
+              add to discord <span aria-hidden="true">→</span>
+            </Link>
+            <span className="seal cjk" aria-hidden="true">
+              印
+            </span>
+          </div>
         </div>
       </section>
 
-      <footer className="footer">
-        <div className="shell">
-          <div className="footer__inner">
-            <div className="footer__col">
-              <span className="brand__name">
-                <span className="glyph glyph--mark" aria-hidden="true">企</span>{" "}
-                pinguin boat
-              </span>
-              <span className="caption">Gratuit pendant l&apos;alpha.</span>
-            </div>
-
-            <div className="footer__col">
-              <span className="label">Pages</span>
-              <a className="footer__link" href="#modules">Modules</a>
-              <a className="footer__link" href="#produit">Produit</a>
-              <a className="footer__link" href="#faq">FAQ</a>
-            </div>
-
-            <div className="footer__col">
-              <span className="label">Liens</span>
-              <a className="footer__link" href="https://discord.gg/EJHhcYkXMQ" target="_blank" rel="noopener noreferrer">Discord</a>
-              <a className="footer__link" href="https://github.com/seapvvi/pinguin-boat" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a className="footer__link" href="https://docs.pinguin.ovh" target="_blank" rel="noopener noreferrer">Docs</a>
-            </div>
-          </div>
-
-          <div className="footer__base">
-            <span className="caption">
-              <span className="footer__mark" aria-hidden="true">印</span> © 2026 pinguin boat
+      {/* ── footer ── */}
+      <footer className="ftr">
+        <div className="wrap ftr__in" data-fade>
+          <p className="ftr__brand">
+            <span className="logo__cjk cjk" aria-hidden="true">
+              企
             </span>
-          </div>
+            pinguin boat{" "}
+            <span className="ftr__c">
+              © <span data-year>2026</span>
+            </span>
+          </p>
+          <nav className="ftr__nav" aria-label="site">
+            <a
+              href="https://discord.gg/EJHhcYkXMQ"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              discord
+            </a>
+            <a
+              href="https://github.com/seapvvi/pinguin-boat"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              github
+            </a>
+            <a href="#top">top ↑</a>
+          </nav>
         </div>
       </footer>
     </div>

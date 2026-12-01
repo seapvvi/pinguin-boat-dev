@@ -2,8 +2,6 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { MODULES } from "@/lib/landing-data";
-import { DashboardVisual } from "@/components/landing/DashboardVisual";
 
 interface Stats {
   guilds: number;
@@ -14,12 +12,13 @@ interface Stats {
  *  invented zeros. */
 type StatsState = "pending" | "up" | "down";
 
-const numberFormat = new Intl.NumberFormat("fr-FR");
+const numberFormat = new Intl.NumberFormat("en-US");
 
 const navLinks = [
-  { href: "#modules", label: "Modules" },
-  { href: "#produit", label: "Produit" },
-  { href: "#faq", label: "FAQ" },
+  { href: "#focus", label: "focus" },
+  { href: "#community", label: "community" },
+  { href: "#modules", label: "modules" },
+  { href: "#faq", label: "faq" },
 ];
 
 export default function LandingClient() {
@@ -74,7 +73,33 @@ export default function LandingClient() {
     };
   }, [menuOpen]);
 
+  // reveal each [data-fade] block once, the first time it enters view.
+  // without IntersectionObserver, or with reduced motion, nothing is hidden.
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const blocks = Array.from(
+      document.querySelectorAll<HTMLElement>(".landing [data-fade]"),
+    );
+    if (reduced.matches || !("IntersectionObserver" in window)) {
+      for (const el of blocks) el.classList.add("is-in");
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12 },
+    );
+    for (const el of blocks) io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   const pending = statsState === "pending";
+  const ctaHref = user ? "/servers" : "/auth/login";
 
   /** skeleton while loading, an em dash when the api is unreachable. */
   const metaValue = (value: number) => {
@@ -85,18 +110,18 @@ export default function LandingClient() {
 
   return (
     <>
-      <header className="landing__bar">
-        <div className="shell landing__bar-inner">
-          <Link href="/" className="brand" aria-label="pinguin boat, accueil">
-            <span className="brand__mark cjk" aria-hidden="true">
+      <header className="hdr">
+        <div className="wrap hdr__in">
+          <Link href="/" className="logo" aria-label="pinguin boat, home">
+            <span className="logo__cjk cjk" aria-hidden="true">
               企
             </span>
-            <span className="brand__name">pinguin boat</span>
+            pinguin boat
           </Link>
 
           <nav
-            className={`nav${menuOpen ? " nav--open" : ""}`}
-            aria-label="navigation principale"
+            className={`nav${menuOpen ? " is-open" : ""}`}
+            aria-label="primary"
           >
             {navLinks.map((l) => (
               <a
@@ -110,80 +135,82 @@ export default function LandingClient() {
             ))}
           </nav>
 
-          <div className="landing__bar-actions">
-            <button
-              type="button"
-              className="btn btn--icon nav__menu-btn"
-              aria-expanded={menuOpen}
-              aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-              onClick={() => setMenuOpen((v) => !v)}
-            >
-              <span aria-hidden="true" style={{ fontSize: "0.9rem", lineHeight: 1 }}>
-                {menuOpen ? "×" : "≡"}
-              </span>
-            </button>
-            <Link
-              href={user ? "/servers" : "/auth/login"}
-              className="btn landing__cta"
-              prefetch={false}
-            >
-              Ouvrir le dashboard
-            </Link>
-          </div>
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            menu
+          </button>
+
+          <Link href={ctaHref} className="btn hdr__cta" prefetch={false}>
+            add to discord
+          </Link>
         </div>
       </header>
 
       <main id="main">
-        <section className="hero">
-          <span className="glyph glyph--watermark hero__watermark" aria-hidden="true">
-            静
+        <section className="hero" id="top">
+          <span className="hero__watermark" aria-hidden="true">
+            舟
           </span>
-          <div className="shell hero__grid">
-            <div className="hero__content">
-              <p className="hero__eyebrow reveal" style={{ "--reveal-delay": "0ms" } as CSSProperties}>
-                <span className="glyph glyph--soft" aria-hidden="true">企</span>
-                bot discord + dashboard
-              </p>
+          <div className="wrap hero__in" data-fade>
+            <div className="hero__grid">
+              <div className="hero__content">
+                <p className="aside">
+                  <span className="cjk" aria-hidden="true">
+                    企
+                  </span>
+                </p>
+                <h1 className="hero__title">
+                  the bot you <em>forget about</em>.
+                </h1>
+                <p className="lead">
+                  open source discord bot, nineteen modules, one dashboard.
+                </p>
+                <ul className="tag-row">
+                  <li className="tag">discord</li>
+                  <li className="tag">open source</li>
+                  <li className="tag">alpha</li>
+                </ul>
 
-              <h1 className="hero__title reveal" style={{ "--reveal-delay": "90ms" } as CSSProperties}>
-                Le bot Discord qui se fait oublier.
-              </h1>
-
-              <p className="hero__lead reveal" style={{ "--reveal-delay": "180ms" } as CSSProperties}>
-                19 modules. Un dashboard. Aucune commande à mémoriser.
-              </p>
-
-              <div className="hero__actions reveal" style={{ "--reveal-delay": "260ms" } as CSSProperties}>
-                <Link
-                  href={user ? "/servers" : "/auth/login"}
-                  className="btn btn--solid"
-                  prefetch={false}
+                <div
+                  className="hero__meta reveal"
+                  style={{ "--reveal-delay": "300ms" } as CSSProperties}
                 >
-                  Ouvrir le dashboard
-                </Link>
-                <a className="btn" href="#modules">
-                  Voir les modules
-                </a>
-              </div>
+                  <div className="hero__meta-item">
+                    <span className="hero__meta-key">modules</span>
+                    <span className="hero__meta-value">19</span>
+                  </div>
+                  <div className="hero__meta-item">
+                    <span className="hero__meta-key">servers</span>
+                    <span className="hero__meta-value">
+                      {metaValue(stats.guilds)}
+                    </span>
+                  </div>
+                  <div className="hero__meta-item">
+                    <span className="hero__meta-key">members</span>
+                    <span className="hero__meta-value">
+                      {metaValue(stats.users)}
+                    </span>
+                  </div>
+                </div>
 
-              <div className="hero__meta reveal" style={{ "--reveal-delay": "340ms" } as CSSProperties}>
-                <div className="hero__meta-item">
-                  <span className="hero__meta-key">modules</span>
-                  <span className="hero__meta-value">{MODULES.length}</span>
-                </div>
-                <div className="hero__meta-item">
-                  <span className="hero__meta-key">serveurs</span>
-                  <span className="hero__meta-value">{metaValue(stats.guilds)}</span>
-                </div>
-                <div className="hero__meta-item">
-                  <span className="hero__meta-key">membres</span>
-                  <span className="hero__meta-value">{metaValue(stats.users)}</span>
+                <div className="hero__actions">
+                  <Link
+                    href={ctaHref}
+                    className="btn btn--big"
+                    prefetch={false}
+                  >
+                    add to discord <span aria-hidden="true">→</span>
+                  </Link>
+                  <a className="link-arrow" href="#modules">
+                    see the modules
+                  </a>
                 </div>
               </div>
-            </div>
-
-            <div className="hero__figure reveal" style={{ "--reveal-delay": "200ms" } as CSSProperties}>
-              <DashboardVisual />
             </div>
           </div>
         </section>

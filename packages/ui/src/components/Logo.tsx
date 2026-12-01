@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface LogoProps {
   className?: string;
@@ -6,22 +6,28 @@ interface LogoProps {
   withText?: boolean;
 }
 
-export function Logo({ className = '', size = 28, withText = false }: LogoProps) {
+export function Logo({
+  className = "",
+  size = 28,
+  withText = false,
+}: LogoProps) {
   return (
-    <span className={className} style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+    <span
+      className={className}
+      style={{ display: "inline-flex", alignItems: "center", gap: 10 }}
+    >
       <span
         className="cjk"
         aria-hidden="true"
         style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
           width: size,
           height: size,
-          border: '1px solid var(--line)',
-          fontSize: size * 0.56,
+          fontSize: size * 0.78,
           lineHeight: 1,
-          color: 'var(--ink)',
+          color: "var(--ink)",
           flexShrink: 0,
         }}
       >
@@ -30,13 +36,14 @@ export function Logo({ className = '', size = 28, withText = false }: LogoProps)
       {withText && (
         <span
           style={{
-            fontFamily: 'var(--f-mono)',
-            fontSize: size * 0.5,
-            letterSpacing: '0.02em',
-            color: 'var(--ink)',
+            fontFamily: "var(--f-serif)",
+            fontSize: size * 0.6,
+            fontWeight: 600,
+            letterSpacing: "-0.02em",
+            color: "var(--ink)",
             lineHeight: 1,
-            whiteSpace: 'nowrap',
-            textTransform: 'lowercase',
+            whiteSpace: "nowrap",
+            textTransform: "lowercase",
           }}
         >
           pinguin boat

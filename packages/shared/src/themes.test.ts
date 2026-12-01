@@ -20,7 +20,8 @@ describe("theme registry", () => {
       "light",
     ]);
     expect(FREE_THEMES[0]).toBe(CLASSIC_THEME);
-    expect(DEFAULT_THEME_ID).toBe("light");
+    expect(DEFAULT_THEME_ID).toBe("classic");
+    expect(FREE_THEMES[0].label).toBe("Bone");
     expect(FREE_THEMES[2].label).toBe("Paper");
   });
 

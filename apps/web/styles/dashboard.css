@@ -770,3 +770,105 @@
     animation: none;
   }
 }
+
+/* ─────────────────────────────────────────────────────────────
+   examplesite alignment — the 2px brand rule, paper surfaces,
+   CJK seal on page heads. palette already comes from the
+   classic theme tokens in globals.css.
+   ───────────────────────────────────────────────────────────── */
+
+/* the signature: a 2px ink rule across the top of the bar */
+.app__bar {
+  position: sticky;
+}
+.app__bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--ink);
+  z-index: 2;
+}
+
+/* sidebar and bar sit on the warm bar paper, with a right hairline */
+.side-wrap--desktop {
+  background-color: var(--bar);
+  border-right: 1px solid var(--line-soft);
+}
+
+/* group heads carry a small CJK seal, like the section folios */
+.side__group-head .label::before {
+  content: "模";
+  margin-right: 0.45rem;
+  font-family: var(--f-cjk);
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.55;
+}
+
+/* page head: eyebrow mono, Fraunces title, and a calm watermark glyph */
+.page-head {
+  position: relative;
+  overflow: hidden;
+}
+.page-head::after {
+  content: "静";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  translate: 0 -50%;
+  z-index: 0;
+  font-family: var(--f-cjk);
+  font-size: clamp(6rem, 14vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+}
+.page-head > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* panels: matte paper surface, 1px hairline, 4px radius, no big shadow */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+/* stat strip cells read as printed ledger cells */
+.stat-strip {
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.stat-strip > * {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+}
+
+/* tables: mono headers, hairline rows, paper-matte hover (globals) */
+.table th {
+  color: var(--ink-muted);
+  border-bottom-color: var(--line);
+}
+.table td {
+  border-bottom-color: var(--line-soft);
+}
+
+/* buttons: ink solid, 2px radius, arrow nudge (globals already) */
+.btn,
+.btn-ui {
+  border-radius: var(--radius-sm);
+}
+
+/* empty / loading glyph stays ink, never coloured */
+.empty-state__icon {
+  color: var(--ink-dim);
+}

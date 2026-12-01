@@ -1,40 +1,35 @@
-﻿'use client';
+﻿"use client";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
-import { Logo } from '@pinguin/ui';
+import { Logo } from "@pinguin/ui";
 
 export default function LoginPage() {
   return (
-    <main
-      id="main"
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 'var(--gutter)',
-      }}
-    >
-      <div className="shell" style={{ maxWidth: '26rem' }}>
-        <Logo withText size={30} />
+    <main id="main" className="auth">
+      <div className="auth__card">
+        <div className="auth__head">
+          <Logo withText size={28} />
+          <span className="auth__seal cjk" aria-hidden="true">
+            企
+          </span>
+        </div>
 
-        <div style={{ marginTop: 'clamp(2rem, 5vw, 3rem)' }}>
-          <h1 className="page-title">Connexion</h1>
-          <p className="note" style={{ marginTop: '0.8rem' }}>
-            Utilisez votre compte Discord. Aucun mot de passe n’est stocké ici.
-          </p>
+        <h1 className="auth__title">Sign in</h1>
+        <p className="note">
+          Your Discord account is the account. No password is stored here.
+        </p>
 
-          <a
-            className="btn btn--solid btn--block login__button"
-            href="/api/auth/login"
-          >
-            Continuer avec Discord
-          </a>
+        <a
+          className="btn btn--solid btn--block auth__cta"
+          href="/api/auth/login"
+        >
+          Continue with Discord
+        </a>
 
-          <p className="caption" style={{ marginTop: '1.2rem' }}>
-            Aucun cookie publicitaire, aucune analytics.
-          </p>
+        <div className="auth__foot">
+          <span className="caption">no advertising cookies</span>
+          <span className="caption">no analytics</span>
         </div>
       </div>
     </main>

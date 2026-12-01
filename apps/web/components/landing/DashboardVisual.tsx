@@ -4,59 +4,59 @@ export function DashboardVisual() {
     <div
       className="dash-shot"
       role="img"
-      aria-label="Aperçu du dashboard pinguin boat : vue d'ensemble, modules et journal d'audit"
+      aria-label="pinguin boat dashboard preview: overview, modules and audit log"
     >
       <div className="dash-shot__bar">
         <span className="dash-shot__brand">pinguin boat</span>
-        <span className="dash-shot__crumb">Vue d&apos;ensemble</span>
+        <span className="dash-shot__crumb">overview</span>
       </div>
 
       <div className="dash-shot__body">
         <div className="dash-shot__side" aria-hidden="true">
-          <span className="is-active">Vue d&apos;ensemble</span>
-          <span>Serveurs</span>
-          <span>Modules</span>
-          <span>Docs</span>
-          <span>Support</span>
+          <span className="is-active">overview</span>
+          <span>servers</span>
+          <span>modules</span>
+          <span>audit log</span>
+          <span>settings</span>
         </div>
 
         <div className="dash-shot__main">
           <div className="dash-shot__head">
-            <span className="dash-shot__title">Vue d&apos;ensemble</span>
+            <span className="dash-shot__title">Overview</span>
             <span className="dash-shot__pill">alpha</span>
           </div>
 
           <div className="dash-shot__kpis">
             <div>
-              <span className="dash-shot__kpi-label">Serveurs</span>
+              <span className="dash-shot__kpi-label">servers</span>
               <span className="dash-shot__kpi-value">—</span>
             </div>
             <div>
-              <span className="dash-shot__kpi-label">Membres</span>
+              <span className="dash-shot__kpi-label">members</span>
               <span className="dash-shot__kpi-value">—</span>
             </div>
             <div>
-              <span className="dash-shot__kpi-label">Commandes</span>
+              <span className="dash-shot__kpi-label">events / 24h</span>
               <span className="dash-shot__kpi-value">—</span>
             </div>
             <div>
-              <span className="dash-shot__kpi-label">En ligne</span>
+              <span className="dash-shot__kpi-label">open tickets</span>
               <span className="dash-shot__kpi-value">—</span>
             </div>
           </div>
 
           <div className="dash-shot__rows" aria-hidden="true">
             <div>
-              <span>Modération</span>
-              <span className="dash-shot__tag">activé</span>
+              <span>moderation</span>
+              <span className="dash-shot__tag">on</span>
             </div>
             <div>
-              <span>Automod</span>
-              <span className="dash-shot__tag">activé</span>
+              <span>automod</span>
+              <span className="dash-shot__tag">on</span>
             </div>
             <div>
-              <span>Tickets</span>
-              <span className="dash-shot__tag">désactivé</span>
+              <span>tickets</span>
+              <span className="dash-shot__tag">off</span>
             </div>
           </div>
         </div>

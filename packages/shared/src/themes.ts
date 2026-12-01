@@ -1,4 +1,4 @@
-export const DEFAULT_THEME_ID = "light";
+export const DEFAULT_THEME_ID = "classic";
 
 export const THEME_NAME = DEFAULT_THEME_ID;
 
@@ -40,26 +40,26 @@ const defineTheme = (theme: ThemeConfig): ThemeConfig => theme;
 export const CLASSIC_THEME = defineTheme({
   id: "classic",
   name: "classic",
-  label: "Ink",
-  description: "Warm ink on a dark sheet, for late sessions.",
+  label: "Bone",
+  description: "Warm bone ink on a near-black sheet, for late sessions.",
   tier: "free",
   isDark: true,
   colors: {
-    background: "#1b1b19",
-    surface: "#0e0e0d",
-    surfaceAlt: "#161613",
-    border: "rgba(222, 209, 191, 0.2)",
-    text: "#ded1bf",
-    textSecondary: "#b0a08c",
-    accent: "#ded1bf",
-    accentHover: "#f2ede3",
-    success: "#a8b39a",
-    warning: "#d8b46a",
-    error: "#d8b2a2",
-    info: "#b0a08c",
-    sidebar: "#0d0d0a",
-    sidebarActive: "#161613",
-    header: "#0d0d0a",
+    background: "#080706",
+    surface: "#14110e",
+    surfaceAlt: "#0e0c0a",
+    border: "rgba(205, 196, 186, 0.26)",
+    text: "#cdc4ba",
+    textSecondary: "#b0a9a0",
+    accent: "#cdc4ba",
+    accentHover: "#f4efe7",
+    success: "#7fae8f",
+    warning: "#d3a860",
+    error: "#d98878",
+    info: "#8fa3bd",
+    sidebar: "#0a0908",
+    sidebarActive: "#14110e",
+    header: "#0a0908",
   },
 });
 
